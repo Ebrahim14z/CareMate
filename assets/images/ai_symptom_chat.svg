@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="bgRobot" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E0EEFF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#EEF4FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B9FFF"/>
+      <stop offset="100%" stop-color="#1A56DB"/>
+    </linearGradient>
+    <linearGradient id="headGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#74B3FF"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="faceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF4FF"/>
+      <stop offset="100%" stop-color="#D0E4FF"/>
+    </linearGradient>
+    <filter id="robotShadow">
+      <feDropShadow dx="2" dy="4" stdDeviation="5" flood-color="#2563EB" flood-opacity="0.3"/>
+    </filter>
+    <!-- Chat bubble gradient -->
+    <linearGradient id="bubbleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#EEF4FF"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="60" cy="60" r="55" fill="url(#bgRobot)"/>
+
+  <!-- Chat bubbles (top right) -->
+  <rect x="72" y="12" width="36" height="20" rx="10" fill="url(#bubbleGrad)" filter="url(#robotShadow)" opacity="0.9"/>
+  <circle cx="72" cy="22" r="3" fill="white"/>
+  <rect x="74" y="19" width="5" height="5" rx="2.5" fill="#C5D5FF"/>
+  <rect x="76" y="17" width="28" height="4" rx="2" fill="#C5D5FF"/>
+  <rect x="76" y="23" width="20" height="4" rx="2" fill="#E0EAFF"/>
+  <!-- Bubble tail -->
+  <path d="M80 32 L76 38 L86 32 Z" fill="white" opacity="0.9"/>
+
+  <!-- Small bubble -->
+  <rect x="76" y="40" width="26" height="16" rx="8" fill="url(#bubbleGrad)" opacity="0.85"/>
+  <rect x="80" y="44" width="18" height="3" rx="1.5" fill="#C5D5FF"/>
+  <rect x="80" y="49" width="12" height="3" rx="1.5" fill="#E0EAFF"/>
+  <path d="M82 56 L79 62 L89 56 Z" fill="white" opacity="0.85"/>
+
+  <!-- Robot body -->
+  <g filter="url(#robotShadow)">
+    <!-- Torso -->
+    <rect x="36" y="72" width="44" height="32" rx="12" fill="url(#bodyGrad)"/>
+    <!-- Chest panel -->
+    <rect x="44" y="78" width="28" height="18" rx="6" fill="white" opacity="0.15"/>
+    <!-- Chest lights -->
+    <circle cx="52" cy="87" r="3.5" fill="#4DFFEA" opacity="0.9"/>
+    <circle cx="60" cy="87" r="3.5" fill="#FF6B6B" opacity="0.9"/>
+    <circle cx="68" cy="87" r="3.5" fill="#FFD93D" opacity="0.9"/>
+
+    <!-- Arms -->
+    <rect x="22" y="74" width="14" height="22" rx="7" fill="url(#bodyGrad)"/>
+    <rect x="80" y="74" width="14" height="22" rx="7" fill="url(#bodyGrad)"/>
+    <!-- Hand left -->
+    <circle cx="29" cy="100" r="6" fill="url(#headGrad)"/>
+    <!-- Hand right -->
+    <circle cx="87" cy="100" r="6" fill="url(#headGrad)"/>
+
+    <!-- Neck -->
+    <rect x="52" y="65" width="16" height="10" rx="4" fill="#3B82F6"/>
+
+    <!-- Head -->
+    <rect x="30" y="32" width="56" height="38" rx="18" fill="url(#headGrad)"/>
+
+    <!-- Ear/antenna connectors -->
+    <circle cx="30" cy="48" r="5" fill="#3B82F6"/>
+    <circle cx="86" cy="48" r="5" fill="#3B82F6"/>
+
+    <!-- Antenna -->
+    <rect x="57" y="18" width="6" height="16" rx="3" fill="#3B82F6"/>
+    <circle cx="60" cy="16" r="6" fill="#4DFFEA"/>
+    <circle cx="60" cy="16" r="3" fill="white" opacity="0.7"/>
+
+    <!-- Face panel -->
+    <rect x="36" y="38" width="44" height="26" rx="12" fill="url(#faceGrad)"/>
+
+    <!-- Eyes -->
+    <circle cx="50" cy="51" r="7" fill="white"/>
+    <circle cx="70" cy="51" r="7" fill="white"/>
+    <circle cx="50" cy="51" r="4.5" fill="#1A56DB"/>
+    <circle cx="70" cy="51" r="4.5" fill="#1A56DB"/>
+    <circle cx="52" cy="49" r="1.5" fill="white"/>
+    <circle cx="72" cy="49" r="1.5" fill="white"/>
+
+    <!-- Smile -->
+    <path d="M50 60 Q60 66 70 60" fill="none" stroke="#1A56DB" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sparkles -->
+  <circle cx="18" cy="35" r="2.5" fill="#4DFFEA" opacity="0.6"/>
+  <circle cx="14" cy="70" r="2" fill="#FFD93D" opacity="0.5"/>
+  <path d="M100 70 L102 65 L104 70 L102 75 Z" fill="#FF6B6B" opacity="0.4"/>
+</svg>

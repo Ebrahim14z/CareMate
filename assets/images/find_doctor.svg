@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="bgDoc" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E8F4FF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F0F7FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="coatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#EEF4FF"/>
+    </linearGradient>
+    <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFCBA4"/>
+      <stop offset="100%" stop-color="#F5A87B"/>
+    </linearGradient>
+    <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4D96FF"/>
+      <stop offset="100%" stop-color="#1A56DB"/>
+    </linearGradient>
+    <filter id="docShadow">
+      <feDropShadow dx="2" dy="4" stdDeviation="5" flood-color="#2563EB" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <circle cx="60" cy="60" r="55" fill="url(#bgDoc)"/>
+
+  <!-- Shadow under doctor -->
+  <ellipse cx="60" cy="108" rx="28" ry="6" fill="#2563EB" opacity="0.1"/>
+
+  <g filter="url(#docShadow)">
+    <!-- Lab coat body -->
+    <path d="M28 72 Q28 105 32 108 L88 108 Q92 105 92 72 Q80 68 60 68 Q40 68 28 72Z" fill="url(#coatGrad)"/>
+
+    <!-- Coat lapels -->
+    <path d="M60 68 L48 80 L52 108 L60 100Z" fill="white"/>
+    <path d="M60 68 L72 80 L68 108 L60 100Z" fill="white"/>
+
+    <!-- Blue shirt underneath -->
+    <path d="M52 108 L60 100 L68 108Z" fill="url(#shirtGrad)"/>
+    <rect x="55" y="72" width="10" height="28" rx="2" fill="url(#shirtGrad)"/>
+
+    <!-- Stethoscope -->
+    <path d="M45 75 Q38 82 38 90 Q38 98 44 100 Q50 102 52 96" fill="none" stroke="#C0C0C0" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="52" cy="96" r="5" fill="#A0A0A0" stroke="#888" stroke-width="1"/>
+    <circle cx="52" cy="96" r="3" fill="#C0C0C0"/>
+    <path d="M42 75 L44 70 M48 73 L47 68" stroke="#C0C0C0" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="43" cy="69" r="3" fill="#888"/>
+    <circle cx="47" cy="67" r="3" fill="#888"/>
+
+    <!-- Coat pocket -->
+    <rect x="68" y="80" width="16" height="14" rx="4" fill="white" stroke="#E0EAFF" stroke-width="1"/>
+    <!-- Pen in pocket -->
+    <rect x="72" y="76" width="3" height="10" rx="1.5" fill="#FF6B6B"/>
+    <rect x="77" y="77" width="3" height="9" rx="1.5" fill="#4D96FF"/>
+
+    <!-- Arms -->
+    <path d="M28 72 Q18 80 20 95 Q22 100 28 100 L32 85Z" fill="url(#coatGrad)"/>
+    <path d="M92 72 Q102 80 100 95 Q98 100 92 100 L88 85Z" fill="url(#coatGrad)"/>
+
+    <!-- Hands -->
+    <ellipse cx="24" cy="100" rx="8" ry="6" fill="url(#skinGrad)"/>
+    <ellipse cx="96" cy="100" rx="8" ry="6" fill="url(#skinGrad)"/>
+
+    <!-- Neck -->
+    <rect x="53" y="52" width="14" height="18" rx="4" fill="url(#skinGrad)"/>
+
+    <!-- Head -->
+    <ellipse cx="60" cy="40" rx="24" ry="26" fill="url(#skinGrad)"/>
+
+    <!-- Hair -->
+    <path d="M36 36 Q38 14 60 14 Q82 14 84 36 Q80 24 60 22 Q40 22 36 36Z" fill="#3D2B1F"/>
+    <path d="M36 36 Q34 30 36 26 Q38 18 44 16" fill="none" stroke="#3D2B1F" stroke-width="4" stroke-linecap="round"/>
+    <path d="M84 36 Q86 30 84 26 Q82 18 76 16" fill="none" stroke="#3D2B1F" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Ears -->
+    <ellipse cx="36" cy="42" rx="5" ry="7" fill="url(#skinGrad)"/>
+    <ellipse cx="84" cy="42" rx="5" ry="7" fill="url(#skinGrad)"/>
+
+    <!-- Eyes -->
+    <ellipse cx="51" cy="40" rx="5" ry="5.5" fill="white"/>
+    <ellipse cx="69" cy="40" rx="5" ry="5.5" fill="white"/>
+    <circle cx="51" cy="41" r="3" fill="#3D2B1F"/>
+    <circle cx="69" cy="41" r="3" fill="#3D2B1F"/>
+    <circle cx="52" cy="40" r="1" fill="white"/>
+    <circle cx="70" cy="40" r="1" fill="white"/>
+
+    <!-- Eyebrows -->
+    <path d="M46 34 Q51 32 56 34" fill="none" stroke="#3D2B1F" stroke-width="2" stroke-linecap="round"/>
+    <path d="M64 34 Q69 32 74 34" fill="none" stroke="#3D2B1F" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Nose -->
+    <path d="M58 44 Q60 48 62 44" fill="none" stroke="#E8956D" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Smile -->
+    <path d="M50 52 Q60 59 70 52" fill="none" stroke="#E8956D" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Cheeks blush -->
+    <ellipse cx="44" cy="50" rx="5" ry="3" fill="#FFB3A0" opacity="0.4"/>
+    <ellipse cx="76" cy="50" rx="5" ry="3" fill="#FFB3A0" opacity="0.4"/>
+  </g>
+
+  <!-- Medical cross badge -->
+  <circle cx="92" cy="30" r="12" fill="#FF6B6B" opacity="0.9"/>
+  <rect x="89" y="24" width="6" height="12" rx="2" fill="white"/>
+  <rect x="86" y="27" width="12" height="6" rx="2" fill="white"/>
+</svg>

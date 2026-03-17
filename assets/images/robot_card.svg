@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="bgRob" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C7DCFF" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#EEF4FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="headG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B9FFF"/>
+      <stop offset="100%" stop-color="#1A56DB"/>
+    </linearGradient>
+    <linearGradient id="bodyG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3D8BFF"/>
+      <stop offset="100%" stop-color="#1246B5"/>
+    </linearGradient>
+    <linearGradient id="faceG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF6FF"/>
+      <stop offset="100%" stop-color="#D0E8FF"/>
+    </linearGradient>
+    <linearGradient id="eyeG" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00CFFF"/>
+      <stop offset="100%" stop-color="#0080FF"/>
+    </linearGradient>
+    <linearGradient id="antG" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#3D8BFF"/>
+      <stop offset="100%" stop-color="#74B3FF"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#1A56DB" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Background glow -->
+  <circle cx="60" cy="65" r="50" fill="url(#bgRob)"/>
+
+  <!-- Body shadow -->
+  <ellipse cx="60" cy="108" rx="26" ry="5" fill="#1A56DB" opacity="0.15"/>
+
+  <g filter="url(#shadow)">
+
+    <!-- LEGS -->
+    <rect x="44" y="92" width="12" height="14" rx="6" fill="url(#bodyG)"/>
+    <rect x="64" y="92" width="12" height="14" rx="6" fill="url(#bodyG)"/>
+    <!-- Feet -->
+    <rect x="41" y="103" width="18" height="7" rx="3.5" fill="#0E3BA0"/>
+    <rect x="61" y="103" width="18" height="7" rx="3.5" fill="#0E3BA0"/>
+
+    <!-- BODY -->
+    <rect x="34" y="62" width="52" height="34" rx="14" fill="url(#bodyG)"/>
+
+    <!-- Body shine -->
+    <rect x="38" y="66" width="20" height="4" rx="2" fill="white" opacity="0.12"/>
+
+    <!-- Chest panel -->
+    <rect x="40" y="68" width="40" height="22" rx="8" fill="white" opacity="0.1"/>
+
+    <!-- Chest lights row -->
+    <circle cx="50" cy="79" r="4" fill="#00CFFF" opacity="0.95" filter="url(#glow)"/>
+    <circle cx="60" cy="79" r="4" fill="#FF6B6B" opacity="0.95" filter="url(#glow)"/>
+    <circle cx="70" cy="79" r="4" fill="#FFD93D" opacity="0.95" filter="url(#glow)"/>
+
+    <!-- Chest light glow dots -->
+    <circle cx="50" cy="79" r="2" fill="white" opacity="0.6"/>
+    <circle cx="60" cy="79" r="2" fill="white" opacity="0.6"/>
+    <circle cx="70" cy="79" r="2" fill="white" opacity="0.6"/>
+
+    <!-- ARMS -->
+    <rect x="18" y="64" width="16" height="26" rx="8" fill="url(#bodyG)"/>
+    <rect x="86" y="64" width="16" height="26" rx="8" fill="url(#bodyG)"/>
+
+    <!-- Hands -->
+    <circle cx="26" cy="94" r="7" fill="#2563EB"/>
+    <circle cx="94" cy="94" r="7" fill="#2563EB"/>
+    <!-- Hand shine -->
+    <circle cx="24" cy="92" r="2.5" fill="white" opacity="0.3"/>
+    <circle cx="92" cy="92" r="2.5" fill="white" opacity="0.3"/>
+
+    <!-- NECK -->
+    <rect x="51" y="54" width="18" height="10" rx="5" fill="#2563EB"/>
+    <!-- Neck bolts -->
+    <circle cx="54" cy="59" r="2" fill="#1A56DB"/>
+    <circle cx="66" cy="59" r="2" fill="#1A56DB"/>
+
+    <!-- HEAD -->
+    <rect x="28" y="24" width="64" height="34" rx="18" fill="url(#headG)"/>
+
+    <!-- Head shine -->
+    <ellipse cx="50" cy="27" rx="16" ry="5" fill="white" opacity="0.18"/>
+
+    <!-- Ear panels -->
+    <rect x="20" y="30" width="10" height="20" rx="5" fill="#2563EB"/>
+    <rect x="90" y="30" width="10" height="20" rx="5" fill="#2563EB"/>
+    <!-- Ear details -->
+    <rect x="22" y="35" width="6" height="3" rx="1.5" fill="#4DFFEA" opacity="0.8"/>
+    <rect x="92" y="35" width="6" height="3" rx="1.5" fill="#4DFFEA" opacity="0.8"/>
+
+    <!-- ANTENNA -->
+    <rect x="57" y="10" width="6" height="16" rx="3" fill="url(#antG)"/>
+    <!-- Antenna ball -->
+    <circle cx="60" cy="9" r="7" fill="#00CFFF" filter="url(#glow)"/>
+    <circle cx="60" cy="9" r="4" fill="white" opacity="0.5"/>
+    <circle cx="58" cy="7" r="1.5" fill="white" opacity="0.8"/>
+
+    <!-- FACE PANEL -->
+    <rect x="34" y="30" width="52" height="24" rx="12" fill="url(#faceG)"/>
+
+    <!-- EYES -->
+    <!-- Left eye -->
+    <circle cx="48" cy="42" r="8" fill="white"/>
+    <circle cx="48" cy="42" r="5.5" fill="url(#eyeG)"/>
+    <circle cx="48" cy="42" r="3" fill="#0050CC"/>
+    <circle cx="46" cy="40" r="1.5" fill="white" opacity="0.9"/>
+    <!-- Eye shine ring -->
+    <circle cx="48" cy="42" r="7" fill="none" stroke="#00CFFF" stroke-width="0.8" opacity="0.5"/>
+
+    <!-- Right eye -->
+    <circle cx="72" cy="42" r="8" fill="white"/>
+    <circle cx="72" cy="42" r="5.5" fill="url(#eyeG)"/>
+    <circle cx="72" cy="42" r="3" fill="#0050CC"/>
+    <circle cx="70" cy="40" r="1.5" fill="white" opacity="0.9"/>
+    <circle cx="72" cy="42" r="7" fill="none" stroke="#00CFFF" stroke-width="0.8" opacity="0.5"/>
+
+    <!-- SMILE -->
+    <path d="M50 52 Q60 58 70 52" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Smile dots -->
+    <circle cx="50" cy="52" r="1.5" fill="#2563EB"/>
+    <circle cx="70" cy="52" r="1.5" fill="#2563EB"/>
+
+  </g>
+
+  <!-- Sparkles -->
+  <circle cx="16" cy="40" r="3" fill="#4DFFEA" opacity="0.7"/>
+  <circle cx="106" cy="35" r="2" fill="#FFD93D" opacity="0.8"/>
+  <circle cx="14" cy="75" r="2" fill="#FF6B6B" opacity="0.5"/>
+  <circle cx="108" cy="72" r="2.5" fill="#00CFFF" opacity="0.6"/>
+  <!-- Star sparkle -->
+  <path d="M104 50 L105.5 46 L107 50 L111 50 L108 52.5 L109 56.5 L105.5 54 L102 56.5 L103 52.5 L100 50 Z" fill="#FFD93D" opacity="0.5" transform="scale(0.6) translate(70, 30)"/>
+</svg>
