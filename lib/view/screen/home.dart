@@ -1,6 +1,7 @@
 import 'package:caremate/controller/homepage_controller.dart';
 import 'package:caremate/data/model/medicine_model.dart';
 import 'package:caremate/view/screen/medicine_reminder_page.dart';
+import 'package:caremate/view/widgets/homepage/app_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -13,6 +14,7 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      drawer: AppDrawer(),
       backgroundColor: const Color(0xffF5F7FB),
 
       /// Floating AI Button
@@ -22,6 +24,11 @@ class HomePage extends StatelessWidget {
           controller.goToChat();
         },
         child: const Icon(Icons.auto_awesome),
+      ),
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        iconTheme: const IconThemeData(color: Colors.black),
       ),
 
       body: SafeArea(

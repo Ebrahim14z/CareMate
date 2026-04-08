@@ -59,15 +59,33 @@ class LoginController extends GetxController {
     }
   }
 
+  String normalizePhone(String phone) {
+    phone = phone.trim().replaceAll(" ", "");
+
+    if (phone.startsWith("01")) {
+      return "+2$phone";
+    }
+
+    if (phone.startsWith("0020")) {
+      return "+${phone.substring(2)}";
+    }
+
+    if (phone.startsWith("20") && !phone.startsWith("+")) {
+      return "+$phone";
+    }
+
+    return phone;
+  }
+
   Future<void> loginWithPhone() async {
     try {
       isLoading.value = true;
-
+      final phone = normalizePhone(emailOrPhone.text.trim());
       // 1️⃣ نجيب user_id من جدول patients
       final patient = await supabase
           .from("patients")
           .select("user_id")
-          .eq("phone_number", emailOrPhone.text.trim())
+          .eq("phone_number", phone)
           .maybeSingle();
 
       if (patient == null) {
@@ -136,7 +154,7 @@ class LoginController extends GetxController {
   }
 
   void goToForgotPassword() {
-    Get.toNamed("/forgotpassword");
+    Get.toNamed("/forgetpassword");
   }
 
   @override

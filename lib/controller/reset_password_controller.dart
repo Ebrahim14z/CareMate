@@ -88,6 +88,53 @@
 //     super.onClose();
 //   }
 // }
+// import 'package:flutter/material.dart';
+// import 'package:get/get.dart';
+// import 'package:supabase_flutter/supabase_flutter.dart';
+
+// class ResetPasswordController extends GetxController {
+//   final supabase = Supabase.instance.client;
+
+//   TextEditingController password = TextEditingController();
+//   TextEditingController confirmPassword = TextEditingController();
+
+//   RxBool isLoading = false.obs;
+
+//   Future<void> savePassword() async {
+//     if (password.text.isEmpty || confirmPassword.text.isEmpty) {
+//       Get.snackbar("Error", "All fields required");
+//       return;
+//     }
+
+//     if (password.text != confirmPassword.text) {
+//       Get.snackbar("Error", "Passwords not match");
+//       return;
+//     }
+
+//     try {
+//       isLoading.value = true;
+
+//       await supabase.auth.updateUser(
+//         UserAttributes(password: password.text.trim()),
+//       );
+
+//       Get.snackbar("Success", "Password updated");
+
+//       Get.offAllNamed("/login");
+//     } catch (e) {
+//       Get.snackbar("Error", e.toString());
+//     } finally {
+//       isLoading.value = false;
+//     }
+//   }
+
+//   @override
+//   void onClose() {
+//     password.dispose();
+//     confirmPassword.dispose();
+//     super.onClose();
+//   }
+// }
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -95,30 +142,46 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class ResetPasswordController extends GetxController {
   final supabase = Supabase.instance.client;
 
-  TextEditingController password = TextEditingController();
-  TextEditingController confirmPassword = TextEditingController();
+  final password = TextEditingController();
+  final confirmPassword = TextEditingController();
 
   RxBool isLoading = false.obs;
 
   Future<void> savePassword() async {
-    if (password.text.isEmpty || confirmPassword.text.isEmpty) {
+    final pass = password.text.trim();
+    final confirm = confirmPassword.text.trim();
+
+    if (pass.isEmpty || confirm.isEmpty) {
       Get.snackbar("Error", "All fields required");
       return;
     }
 
-    if (password.text != confirmPassword.text) {
-      Get.snackbar("Error", "Passwords not match");
+    if (pass.length < 6) {
+      Get.snackbar("Error", "Password must be at least 6 characters");
+      return;
+    }
+
+    if (pass != confirm) {
+      Get.snackbar("Error", "Passwords do not match");
       return;
     }
 
     try {
       isLoading.value = true;
 
-      await supabase.auth.updateUser(
-        UserAttributes(password: password.text.trim()),
-      );
+      final user = supabase.auth.currentUser;
 
-      Get.snackbar("Success", "Password updated");
+      if (user == null) {
+        Get.snackbar("Error", "Session expired, try again");
+        Get.offAllNamed("/login");
+        return;
+      }
+
+      await supabase.auth.updateUser(UserAttributes(password: pass));
+
+      Get.snackbar("Success", "Password updated successfully");
+
+      await supabase.auth.signOut();
 
       Get.offAllNamed("/login");
     } catch (e) {

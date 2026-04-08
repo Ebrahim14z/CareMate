@@ -1,72 +1,40 @@
-// import 'dart:convert';
 // import 'package:flutter/material.dart';
 // import 'package:get/get.dart';
-// import 'package:http/http.dart' as http;
+// import 'package:supabase_flutter/supabase_flutter.dart';
 
 // class ForgetPasswordController extends GetxController {
-//   // true = Email | false = Phone
-//   RxBool useEmail = true.obs;
+//   final supabase = Supabase.instance.client;
 
-//   TextEditingController contact = TextEditingController();
+//   TextEditingController email = TextEditingController();
 //   RxBool isLoading = false.obs;
 
-//   void selectEmail() => useEmail.value = true;
-//   void selectPhone() => useEmail.value = false;
-
-//   Future<void> sendCode() async {
-//     // ✅ validation
-//     if (contact.text.trim().isEmpty) {
-//       Get.snackbar(
-//         "Error",
-//         "Please enter your ${useEmail.value ? 'email' : 'phone'}",
-//         snackPosition: SnackPosition.BOTTOM,
-//       );
+//   Future<void> sendResetLink() async {
+//     if (email.text.trim().isEmpty) {
+//       Get.snackbar("Error", "Enter your email");
 //       return;
 //     }
 
-//     isLoading.value = true;
-
 //     try {
-//       final response = await http.post(
-//         Uri.parse("http://10.0.2.2/caremate_api/api/forgot_password.php"),
-//         headers: {"Content-Type": "application/json"},
-//         body: jsonEncode({"login": contact.text.trim()}),
+//       isLoading.value = true;
+
+//       await supabase.auth.resetPasswordForEmail(
+//         email.text.trim(),
+//         redirectTo: "caremate://reset-password",
 //       );
 
-//       // ✅ مهم جدًا
-//       if (response.statusCode != 200) {
-//         throw Exception("Server Error");
-//       }
+//       Get.snackbar("Success", "Reset link sent to your email");
 
-//       final data = jsonDecode(response.body);
-
-//       if (data["status"] == "success") {
-//         Get.offNamed(
-//           "/verifiedcode",
-//           arguments: {"login": contact.text.trim()},
-//         );
-//       } else {
-//         Get.snackbar(
-//           "Error",
-//           data["message"] ?? "Something went wrong",
-//           snackPosition: SnackPosition.BOTTOM,
-//         );
-//       }
+//       Get.back(); // يرجع للوجين
 //     } catch (e) {
-//       Get.snackbar(
-//         "Error",
-//         e.toString(), // 👈 عايزين نشوف الخطأ الحقيقي
-//         snackPosition: SnackPosition.BOTTOM,
-//       );
+//       Get.snackbar("Error", e.toString());
 //     } finally {
-//       // ✅ كده مستحيل يفضل loading
 //       isLoading.value = false;
 //     }
 //   }
 
 //   @override
 //   void onClose() {
-//     contact.dispose();
+//     email.dispose();
 //     super.onClose();
 //   }
 // }
@@ -77,11 +45,60 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 class ForgetPasswordController extends GetxController {
   final supabase = Supabase.instance.client;
 
-  TextEditingController email = TextEditingController();
+  final emailController = TextEditingController();
   RxBool isLoading = false.obs;
 
-  Future<void> sendResetLink() async {
-    if (email.text.trim().isEmpty) {
+  // Future<void> sendOtp() async {
+  //   final email = emailController.text.trim();
+
+  //   if (email.isEmpty) {
+  //     Get.snackbar("Error", "Enter your email");
+  //     return;
+  //   }
+
+  //   try {
+  //     isLoading.value = true;
+
+  //     await supabase.auth.signInWithOtp(email: email);
+
+  //     Get.toNamed("/verify-reset-otp", arguments: {"email": email});
+
+  //     Get.snackbar("Success", "OTP sent to your email");
+  //   } catch (e) {
+  //     Get.snackbar("Error", e.toString());
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
+  // Future<void> sendOtp() async {
+  //   final email = emailController.text.trim();
+
+  //   if (email.isEmpty) {
+  //     Get.snackbar("Error", "Enter your email");
+  //     return;
+  //   }
+
+  //   try {
+  //     isLoading.value = true;
+
+  //     await supabase.auth.resetPasswordForEmail(
+  //       email,
+  //       redirectTo: "caremate://reset-password",
+  //     );
+
+  //     Get.snackbar("Success", "Reset link sent to your email");
+
+  //     Get.toNamed("/verify-reset-otp", arguments: {"email": email});
+  //   } catch (e) {
+  //     Get.snackbar("Error", e.toString());
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
+  Future<void> sendOtp() async {
+    final email = emailController.text.trim();
+
+    if (email.isEmpty) {
       Get.snackbar("Error", "Enter your email");
       return;
     }
@@ -89,14 +106,14 @@ class ForgetPasswordController extends GetxController {
     try {
       isLoading.value = true;
 
-      await supabase.auth.resetPasswordForEmail(
-        email.text.trim(),
-        redirectTo: "caremate://reset-password",
+      await supabase.auth.signInWithOtp(
+        email: email,
+        shouldCreateUser: false, // مهم 🔥
       );
 
-      Get.snackbar("Success", "Reset link sent to your email");
+      Get.toNamed("/verify-reset-otp", arguments: email);
 
-      Get.back(); // يرجع للوجين
+      Get.snackbar("Success", "OTP sent to your email");
     } catch (e) {
       Get.snackbar("Error", e.toString());
     } finally {
@@ -104,9 +121,13 @@ class ForgetPasswordController extends GetxController {
     }
   }
 
+  void goToVerfyotp() {
+    Get.toNamed("/verifiedcode");
+  }
+
   @override
   void onClose() {
-    email.dispose();
+    emailController.dispose();
     super.onClose();
   }
 }

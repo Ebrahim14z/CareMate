@@ -138,7 +138,7 @@ class ForgetPassword extends StatelessWidget {
             CustomTextField(
               title: "Email",
               icon: Icons.email,
-              controller: controller.email,
+              controller: controller.emailController,
             ),
 
             const SizedBox(height: 40),
@@ -152,7 +152,7 @@ class ForgetPassword extends StatelessWidget {
                 onPressed: controller.isLoading.value
                     ? () {}
                     : () {
-                        final text = controller.email.text.trim();
+                        final text = controller.emailController.text.trim();
 
                         if (text.isEmpty) {
                           Get.snackbar(
@@ -172,7 +172,8 @@ class ForgetPassword extends StatelessWidget {
                           return;
                         }
 
-                        controller.sendResetLink();
+                        controller.sendOtp();
+                        controller.goToVerfyotp();
                       },
               ),
             ),

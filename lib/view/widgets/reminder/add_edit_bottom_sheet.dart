@@ -164,7 +164,10 @@ class AddEditBottomSheet {
 
                       Get.back();
                     },
-                    child: const Text("Save"),
+                    child: const Text(
+                      "Save",
+                      style: TextStyle(color: Colors.white, fontSize: 20),
+                    ),
                   ),
                 ),
               ],

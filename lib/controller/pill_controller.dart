@@ -1,3 +1,4 @@
+import 'package:caremate/controller/homepage_controller.dart';
 import 'package:caremate/core/services/notification_service.dart';
 import 'package:get/get.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -73,6 +74,7 @@ class PillController extends GetxController {
       'name': pill.name,
       'time':
           "${pill.time.hour.toString().padLeft(2, '0')}:${pill.time.minute.toString().padLeft(2, '0')}:00",
+      'user_id': supabase.auth.currentUser?.id, // ← السطر ده بس المفقود
     });
 
     /// 🔥 notification
@@ -99,6 +101,7 @@ class PillController extends GetxController {
       body: pill.name,
       dateTime: finalDate,
     );
+    Get.find<HomeController>().fetchNextMedicine();
   }
 
   /// ⭐ delete pill

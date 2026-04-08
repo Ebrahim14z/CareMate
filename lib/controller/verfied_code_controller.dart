@@ -8,6 +8,23 @@ class VerifidCodeControllerImp extends GetxController {
   RxBool isLoading = false.obs;
   RxInt secondsRemaining = 60.obs;
   RxBool canResend = false.obs;
+  String normalizePhone(String phone) {
+    phone = phone.trim().replaceAll(" ", "");
+
+    if (phone.startsWith("01")) {
+      return "+2$phone";
+    }
+
+    if (phone.startsWith("0020")) {
+      return "+${phone.substring(2)}";
+    }
+
+    if (phone.startsWith("20") && !phone.startsWith("+")) {
+      return "+$phone";
+    }
+
+    return phone;
+  }
 
   Future<void> verifyOtp(String otp) async {
     try {
@@ -39,7 +56,7 @@ class VerifidCodeControllerImp extends GetxController {
         await supabase.from("patients").insert({
           "user_id": user.id,
           "full_name": data["full_name"],
-          "phone_number": data["phone"],
+          "phone_number": normalizePhone(data["phone"]),
           "gender": data["gender"],
           "age": data["age"] is int
               ? data["age"]

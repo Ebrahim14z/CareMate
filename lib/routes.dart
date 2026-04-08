@@ -22,6 +22,11 @@ import 'package:caremate/view/screen/profile/profile.dart';
 import 'package:caremate/view/screen/settings_page.dart';
 import 'package:caremate/view/screen/symptom/choose_eare.dart';
 import 'package:caremate/view/screen/symptom/select_symptom.dart';
+import 'package:caremate/view/widgets/homepage/contact_page.dart';
+import 'package:caremate/view/widgets/homepage/faq_page.dart' show FaqPage;
+import 'package:caremate/view/widgets/homepage/help_page.dart';
+import 'package:caremate/view/widgets/homepage/privacy_policy_page.dart';
+import 'package:caremate/view/widgets/homepage/terms_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
@@ -65,7 +70,11 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: "/chatbot", page: () => ChatPage()),
   // GetPage(name: "/edit_profile", page: () => EditProfilePage()),
   GetPage(name: "/settings", page: () => SettingsPage()),
-
+  GetPage(name: "/helppage", page: () => HelpPage()),
+  GetPage(name: "/faqpage", page: () => FaqPage()),
+  GetPage(name: "/contactpage", page: () => ContactPage()),
+  GetPage(name: "/privacy&policy", page: () => PrivacyPage()),
+  GetPage(name: "/terms_page", page: () => TermsPage()),
   // GetPage(name: "/verify-waiting", page: () => VerifyWaitingPage()),
   // GetPage(name: "/complete-profile", page: () => CompleteProfileScreen()),
 ];
