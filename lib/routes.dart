@@ -4,7 +4,6 @@ import 'package:caremate/view/screen/auth/password%20things/forget_password.dart
 import 'package:caremate/view/screen/auth/password%20things/reset_password.dart';
 import 'package:caremate/view/screen/auth/password%20things/success_pass_page.dart';
 import 'package:caremate/view/screen/auth/password%20things/verified_code.dart';
-// import 'package:caremate/view/screen/auth/signup/complete_profile_page.dart';
 import 'package:caremate/view/screen/auth/signup/succes_signup_page.dart';
 import 'package:caremate/view/screen/auth/signup/verfy_code_signup.dart';
 import 'package:caremate/view/screen/auth/signup/verify_waiting_page.dart';
@@ -17,6 +16,7 @@ import 'package:caremate/view/screen/auth/login_page.dart';
 import 'package:caremate/view/screen/auth/signup/signup_page.dart';
 import 'package:caremate/view/screen/medicine_reminder_page.dart';
 import 'package:caremate/view/screen/onboarding.dart';
+import 'package:caremate/view/screen/profile/change_pass_page.dart';
 import 'package:caremate/view/screen/profile/edit_profile.dart';
 import 'package:caremate/view/screen/profile/profile.dart';
 import 'package:caremate/view/screen/settings_page.dart';
@@ -68,13 +68,15 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: "/lab_test", page: () => LabTest()),
   GetPage(name: "/FindDoctorPage", page: () => FindDoctorPage()),
   GetPage(name: "/chatbot", page: () => ChatPage()),
-  // GetPage(name: "/edit_profile", page: () => EditProfilePage()),
   GetPage(name: "/settings", page: () => SettingsPage()),
   GetPage(name: "/helppage", page: () => HelpPage()),
   GetPage(name: "/faqpage", page: () => FaqPage()),
   GetPage(name: "/contactpage", page: () => ContactPage()),
   GetPage(name: "/privacy&policy", page: () => PrivacyPage()),
   GetPage(name: "/terms_page", page: () => TermsPage()),
+  GetPage(name: "/change_pass", page: () => ChangePasswordPage()),
+  GetPage(name: "/edit_profile", page: () => EditProfilePage()),
+
   // GetPage(name: "/verify-waiting", page: () => VerifyWaitingPage()),
   // GetPage(name: "/complete-profile", page: () => CompleteProfileScreen()),
 ];

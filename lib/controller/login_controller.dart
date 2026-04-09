@@ -49,7 +49,6 @@ class LoginController extends GetxController {
             "age": Get.arguments["age"],
           });
         }
-
         Get.offNamed("/homepage");
       }
     } on AuthException catch (e) {
