@@ -95,6 +95,74 @@ class ForgetPasswordController extends GetxController {
   //     isLoading.value = false;
   //   }
   // }
+  // Future<void> sendOtp() async {
+  //   final email = emailController.text.trim();
+
+  //   if (email.isEmpty) {
+  //     Get.snackbar("Error", "Enter your email");
+  //     return;
+  //   }
+
+  //   try {
+  //     isLoading.value = true;
+
+  //     await supabase.auth.signInWithOtp(
+  //       email: email,
+  //       shouldCreateUser: false, // مهم 🔥
+  //     );
+
+  //     Get.toNamed("/verify-reset-otp", arguments: email);
+
+  //     Get.snackbar("Success", "OTP sent to your email");
+  //   } catch (e) {
+  //     Get.snackbar("Error", e.toString());
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
+  // Future<void> sendOtp() async {
+  //   final email = emailController.text.trim();
+
+  //   if (email.isEmpty) {
+  //     Get.snackbar("Error", "Enter your email");
+  //     return;
+  //   }
+
+  //   try {
+  //     isLoading.value = true;
+
+  //     await supabase.auth.resetPasswordForEmail(email);
+
+  //     Get.toNamed("/verify-reset-otp", arguments: email);
+
+  //     Get.snackbar("Success", "OTP sent to your email");
+  //   } catch (e) {
+  //     Get.snackbar("Error", e.toString());
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
+  // Future<void> sendOtp() async {
+  //   final email = emailController.text.trim();
+
+  //   if (email.isEmpty) {
+  //     Get.snackbar("Error", "Enter your email");
+  //     return;
+  //   }
+
+  //   try {
+  //     isLoading.value = true;
+
+  //     await supabase.auth.resetPasswordForEmail(email);
+
+  //     // مهم 👇
+  //     Get.offNamed("/verifiedcode", arguments: email);
+  //   } catch (e) {
+  //     Get.snackbar("Error", e.toString());
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
   Future<void> sendOtp() async {
     final email = emailController.text.trim();
 
@@ -108,10 +176,11 @@ class ForgetPasswordController extends GetxController {
 
       await supabase.auth.signInWithOtp(
         email: email,
-        shouldCreateUser: false, // مهم 🔥
+        shouldCreateUser: false,
+        emailRedirectTo: null, // مهم 🔥
       );
 
-      Get.toNamed("/verify-reset-otp", arguments: email);
+      Get.toNamed("/verifiedcode", arguments: email);
 
       Get.snackbar("Success", "OTP sent to your email");
     } catch (e) {

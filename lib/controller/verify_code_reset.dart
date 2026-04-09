@@ -40,19 +40,47 @@ class VerifyResetOtpController extends GetxController {
   //     isLoading.value = false;
   //   }
   // }
+  // Future<void> verifyOtp(String otp) async {
+  //   final email = Get.arguments;
+
+  //   try {
+  //     isLoading.value = true;
+
+  //     final res = await supabase.auth.verifyOTP(
+  //       type: OtpType.recovery,
+  //       email: email,
+  //       token: otp,
+  //     );
+
+  //     if (res.user != null) {
+  //       Get.offAllNamed("/resetpassword");
+  //     } else {
+  //       Get.snackbar("Error", "Invalid OTP");
+  //     }
+  //   } catch (e) {
+  //     Get.snackbar("Error", e.toString());
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
   Future<void> verifyOtp(String otp) async {
     final email = Get.arguments;
+
+    if (otp.isEmpty) {
+      Get.snackbar("Error", "Enter OTP");
+      return;
+    }
 
     try {
       isLoading.value = true;
 
       final res = await supabase.auth.verifyOTP(
-        type: OtpType.email,
+        type: OtpType.recovery, // مهم جدًا
         email: email,
         token: otp,
       );
 
-      if (res.user != null) {
+      if (res.session != null) {
         Get.offAllNamed("/resetpassword");
       } else {
         Get.snackbar("Error", "Invalid OTP");

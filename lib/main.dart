@@ -31,12 +31,14 @@ Future<void> main() async {
   );
   // DeepLinkService.init();
   // AuthListener.start();
+  // Supabase.instance.client.auth.onAuthStateChange.listen((data) {
+  //   if (data.event == AuthChangeEvent.passwordRecovery) {
+  //     Get.offAllNamed("/resetPassword");
+  //   }
+  // });
   Supabase.instance.client.auth.onAuthStateChange.listen((data) {
-    if (data.event == AuthChangeEvent.passwordRecovery) {
-      Get.offAllNamed("/resetPassword");
-    }
+    print("EVENT => ${data.event}");
   });
-
   HttpOverrides.global = MyHttpOverrides();
 
   await Hive.initFlutter();

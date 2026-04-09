@@ -191,6 +191,19 @@ class ResetPasswordController extends GetxController {
     }
   }
 
+  Future<void> updatePassword(String newPassword) async {
+    try {
+      await supabase.auth.updateUser(UserAttributes(password: newPassword));
+
+      // مهم جدًا 👇
+      await supabase.auth.signOut();
+
+      Get.offAllNamed("/login");
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    }
+  }
+
   @override
   void onClose() {
     password.dispose();
