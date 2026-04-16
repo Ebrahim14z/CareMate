@@ -18,12 +18,18 @@ class HomePage extends StatelessWidget {
       backgroundColor: const Color(0xffF5F7FB),
 
       /// Floating AI Button
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: const Color(0xff2563EB),
+      floatingActionButton: FloatingActionButton.extended(
+        backgroundColor: Colors.red.shade600,
+        elevation: 8,
+        icon: const Icon(Icons.emergency, color: Colors.white),
+        label: const Text(
+          "Emergency",
+          style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         onPressed: () {
-          controller.goToChat();
+          _showEmergencySheet(context);
         },
-        child: const Icon(Icons.auto_awesome),
       ),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
@@ -810,110 +816,7 @@ class HomePage extends StatelessWidget {
 
               /// ================= HEALTH TIP =================
               const SizedBox(height: 30),
-              // Container(
-              //   padding: const EdgeInsets.all(18),
-              //   decoration: BoxDecoration(
-              //     color: Colors.white,
-              //     borderRadius: BorderRadius.circular(20),
-              //     boxShadow: [
-              //       BoxShadow(
-              //         color: Colors.blue.withOpacity(0.08),
-              //         blurRadius: 16,
-              //         offset: const Offset(0, 4),
-              //       ),
-              //     ],
-              //   ),
-              //   child: Row(
-              //     children: [
-              //       // النص والأيقونة
-              //       Expanded(
-              //         child: Column(
-              //           crossAxisAlignment: CrossAxisAlignment.start,
-              //           children: [
-              //             // العنوان مع الأيقونة
-              //             Row(
-              //               children: [
-              //                 Container(
-              //                   padding: const EdgeInsets.all(7),
-              //                   decoration: BoxDecoration(
-              //                     color: const Color(0xffEEF4FF),
-              //                     borderRadius: BorderRadius.circular(10),
-              //                   ),
-              //                   child: const Icon(
-              //                     Icons.mark_email_read_outlined,
-              //                     color: Color(0xff2563EB),
-              //                     size: 18,
-              //                   ),
-              //                 ),
-              //                 const SizedBox(width: 10),
-              //                 const Text(
-              //                   "Doctor Review",
-              //                   style: TextStyle(
-              //                     fontSize: 16,
-              //                     fontWeight: FontWeight.bold,
-              //                     color: Color(0xff1E293B),
-              //                   ),
-              //                 ),
-              //               ],
-              //             ),
 
-              //             const SizedBox(height: 10),
-
-              //             // النص الوصفي
-              //             const Text(
-              //               "Your analysis has been reviewed.\nTap to see the final diagnosis.",
-              //               style: TextStyle(
-              //                 fontSize: 13,
-              //                 color: Color(0xff64748B),
-              //                 height: 1.5,
-              //               ),
-              //             ),
-              //           ],
-              //         ),
-              //       ),
-
-              //       const SizedBox(width: 12),
-
-              //       // زر View Diagnosis
-              //       GestureDetector(
-              //         onTap: () {},
-              //         child: Container(
-              //           padding: const EdgeInsets.symmetric(
-              //             vertical: 14,
-              //             horizontal: 18,
-              //           ),
-              //           decoration: BoxDecoration(
-              //             gradient: const LinearGradient(
-              //               colors: [Color(0xff2563EB), Color(0xff60A5FA)],
-              //               begin: Alignment.centerLeft,
-              //               end: Alignment.centerRight,
-              //             ),
-              //             borderRadius: BorderRadius.circular(16),
-              //           ),
-              //           child: Row(
-              //             mainAxisSize: MainAxisSize.min,
-              //             children: const [
-              //               Text(
-              //                 "View Diagnosis",
-              //                 style: TextStyle(
-              //                   color: Colors.white,
-              //                   fontWeight: FontWeight.w600,
-              //                   fontSize: 13,
-              //                 ),
-              //               ),
-              //               SizedBox(width: 4),
-              //               Icon(
-              //                 Icons.chevron_right,
-              //                 color: Colors.white,
-              //                 size: 18,
-              //               ),
-              //             ],
-              //           ),
-              //         ),
-              //       ),
-              //     ],
-              //   ),
-              // ),
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
@@ -1034,6 +937,10 @@ class HomePage extends StatelessWidget {
             BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
 
             BottomNavigationBarItem(icon: Icon(Icons.person), label: "Profile"),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.follow_the_signs),
+              label: "Follow-Up",
+            ),
           ],
         ),
       ),
@@ -1069,30 +976,6 @@ class HomePage extends StatelessWidget {
       ),
     );
   }
-
-  /// ================= REMINDER =================
-  // Widget reminderCard() {
-  //   return Container(
-  //     margin: const EdgeInsets.only(top: 20),
-  //     padding: const EdgeInsets.all(16),
-  //     decoration: BoxDecoration(
-  //       color: Colors.white,
-  //       borderRadius: BorderRadius.circular(18),
-  //     ),
-  //     child: const Row(
-  //       children: [
-  //         CircleAvatar(
-  //           backgroundColor: Color(0xff2563EB),
-  //           child: Icon(Icons.alarm, color: Colors.white),
-  //         ),
-
-  //         SizedBox(width: 12),
-
-  //         Expanded(child: Text("Next Medicine Reminder\nPanadol — 8:00 PM")),
-  //       ],
-  //     ),
-  //   );
-  // }
 
   /// ================= HEALTH TIP =================
   Widget healthTipCard() {
@@ -1221,6 +1104,89 @@ Widget medicalServiceCard(String title, String imagePath, VoidCallback onTap) {
           ),
         ],
       ),
+    ),
+  );
+}
+
+void _showEmergencySheet(BuildContext context) {
+  showModalBottomSheet(
+    context: context,
+    backgroundColor: Colors.white,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
+    ),
+    builder: (context) {
+      return Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40,
+              height: 5,
+              decoration: BoxDecoration(
+                color: Colors.grey.shade300,
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            const Text(
+              "Emergency Assistance",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+
+            const SizedBox(height: 20),
+
+            _emergencyTile(
+              icon: Icons.call,
+              title: "Call Emergency",
+              color: Colors.red,
+              onTap: () {
+                Navigator.pop(context);
+                Get.find<HomeController>().callEmergency();
+              },
+            ),
+
+            _emergencyTile(
+              icon: Icons.location_on,
+              title: "Send My Location",
+              color: Colors.orange,
+              onTap: () {
+                Navigator.pop(context);
+                Get.find<HomeController>().sendLocation();
+              },
+            ),
+
+            const SizedBox(height: 20),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+Widget _emergencyTile({
+  required IconData icon,
+  required String title,
+  required Color color,
+  required VoidCallback onTap,
+}) {
+  return Container(
+    margin: const EdgeInsets.only(bottom: 15),
+    decoration: BoxDecoration(
+      color: color.withOpacity(0.1),
+      borderRadius: BorderRadius.circular(16),
+    ),
+    child: ListTile(
+      leading: CircleAvatar(
+        backgroundColor: color,
+        child: Icon(icon, color: Colors.white),
+      ),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+      onTap: onTap,
     ),
   );
 }

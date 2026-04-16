@@ -28,7 +28,7 @@ class AppDrawer extends StatelessWidget {
                 future: Supabase.instance.client
                     .from('patients')
                     .select('full_name')
-                    .eq('id', user!.id)
+                    .eq("user_id", user!.id)
                     .single(),
                 builder: (context, snapshot) {
                   String fullName = "User";

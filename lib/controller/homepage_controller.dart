@@ -3,20 +3,30 @@ import 'package:caremate/view/screen/auth/login_page.dart';
 import 'package:caremate/view/screen/auth/signup/signup_page.dart';
 import 'package:caremate/view/screen/diagonsisScreen.dart';
 import 'package:caremate/view/screen/find_doctor.dart';
+import 'package:caremate/view/screen/follow_ups_page.dart';
 import 'package:caremate/view/screen/home.dart';
 import 'package:caremate/view/screen/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:get/get.dart';
 
 class HomeController extends GetxController {
-  RxString username = "Ebrahim".obs;
+  RxString username = "".obs;
   final supabase = Supabase.instance.client;
   var searchText = "".obs;
 
   final nextMedicine = Rxn<Map<String, dynamic>>();
   final isLoading = false.obs;
-  final List<Widget> pages = [const SizedBox(), FindDoctorPage(), Profile()];
+  final List<Widget> pages = [
+    const SizedBox(),
+    FindDoctorPage(),
+    Profile(),
+    FollowUpsPage(),
+  ];
   RxInt currentIndex = 0.obs;
 
   void changePage(int index) async {
@@ -24,6 +34,10 @@ class HomeController extends GetxController {
 
     if (index == 1) {
       await Get.toNamed("/profile");
+      currentIndex.value = 0;
+    }
+    if (index == 2) {
+      await Get.toNamed("/follow-up");
       currentIndex.value = 0;
     }
   }
@@ -72,108 +86,6 @@ class HomeController extends GetxController {
     super.onInit();
   }
 
-  // Future<void> fetchNextMedicine() async {
-  //   try {
-  //     isLoading.value = true;
-
-  //     final userId = Supabase.instance.client.auth.currentUser?.id;
-  //     if (userId == null) return;
-
-  //     // جيب كل الأدوية بتاعت اليوزر
-  //     final response = await Supabase.instance.client
-  //         .from('pills')
-  //         .select('name, time')
-  //         .eq('user_id', userId);
-
-  //     final now = TimeOfDay.now();
-  //     final nowMinutes = now.hour * 60 + now.minute;
-
-  //     Map<String, dynamic>? closest;
-  //     int minDiff = 9999;
-
-  //     for (final pill in response) {
-  //       // time مخزنة كـ String مثلاً "08:00 AM" أو "HH:mm"
-  //       final timeParts = (pill["time"] as String).split(":");
-  //       final hour = int.tryParse(timeParts[0]) ?? 0;
-  //       final minute = int.tryParse(timeParts[1]?.split(" ")[0] ?? "0") ?? 0;
-  //       final pillMinutes = hour * 60 + minute;
-
-  //       final diff = pillMinutes - nowMinutes;
-
-  //       // الأقرب بعد دلوقتي
-  //       if (diff >= 0 && diff < minDiff) {
-  //         minDiff = diff;
-  //         closest = pill;
-  //       }
-  //     }
-
-  //     // لو مفيش دواء بعد دلوقتي، خد أول دواء بكره
-  //     if (closest == null && response.isNotEmpty) {
-  //       closest = response[0];
-  //     }
-
-  //     nextMedicine.value = closest;
-  //   } catch (e) {
-  //     print("Error: $e");
-  //   } finally {
-  //     isLoading.value = false;
-  //   }
-  // }
-  // Future<void> fetchNextMedicine() async {
-  //   try {
-  //     isLoading.value = true;
-
-  //     final userId = Supabase.instance.client.auth.currentUser?.id;
-  //     if (userId == null) return;
-
-  //     final response = await Supabase.instance.client
-  //         .from('pills')
-  //         .select('name, time')
-  //         .eq('user_id', userId);
-
-  //     final now = TimeOfDay.now();
-  //     final nowMinutes = now.hour * 60 + now.minute;
-
-  //     Map<String, dynamic>? closest;
-  //     int minDiff = 9999;
-
-  //     for (final pill in response) {
-  //       // "HH:mm:ss" format
-  //       final parts = (pill["time"] as String).split(":");
-  //       final hour = int.tryParse(parts[0]) ?? 0;
-  //       final minute = int.tryParse(parts[1]) ?? 0;
-  //       final pillMinutes = hour * 60 + minute;
-
-  //       final diff = pillMinutes - nowMinutes;
-
-  //       if (diff >= 0 && diff < minDiff) {
-  //         minDiff = diff;
-  //         closest = {
-  //           "name": pill["name"],
-  //           // بنحوله لـ "08:00 AM" عشان يتعرض حلو
-  //           "time": _formatTime(hour, minute),
-  //         };
-  //       }
-  //     }
-
-  //     // لو مفيش دواء بعد دلوقتي خد أول دواء
-  //     if (closest == null && response.isNotEmpty) {
-  //       final parts = (response[0]["time"] as String).split(":");
-  //       final hour = int.tryParse(parts[0]) ?? 0;
-  //       final minute = int.tryParse(parts[1]) ?? 0;
-  //       closest = {
-  //         "name": response[0]["name"],
-  //         "time": _formatTime(hour, minute),
-  //       };
-  //     }
-
-  //     nextMedicine.value = closest;
-  //   } catch (e) {
-  //     print("Error: $e");
-  //   } finally {
-  //     isLoading.value = false;
-  //   }
-  // }
   Future<void> fetchNextMedicine() async {
     try {
       isLoading.value = true;
@@ -254,6 +166,87 @@ class HomeController extends GetxController {
       }
     } catch (e) {
       print("Supabase error: $e");
+    }
+  }
+
+  Future<void> callEmergency() async {
+    Get.defaultDialog(
+      title: "Emergency Call",
+      middleText: "Are you sure you want to call 123?",
+      textConfirm: "Call",
+      textCancel: "Cancel",
+      confirmTextColor: Get.theme.colorScheme.onPrimary,
+      onConfirm: () async {
+        Get.back();
+
+        final Uri phoneUri = Uri.parse("tel:123");
+
+        if (await canLaunchUrl(phoneUri)) {
+          await launchUrl(phoneUri);
+        } else {
+          Get.snackbar("Error", "Cannot make phone call");
+        }
+      },
+    );
+  }
+
+  Future<void> callEmergency2() async {
+    final Uri phoneUri = Uri.parse("tel:123");
+
+    if (await canLaunchUrl(phoneUri)) {
+      await launchUrl(phoneUri, mode: LaunchMode.externalApplication);
+    } else {
+      Get.defaultDialog(
+        title: "Emergency Call",
+        middleText: "This would call 123 on a real device.",
+        textConfirm: "OK",
+        onConfirm: () => Get.back(),
+      );
+    }
+  }
+
+  Future<void> sendLocation() async {
+    try {
+      /// 1️⃣ تأكد إن الخدمة شغالة
+      bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        Get.snackbar("Location Disabled", "Please enable location services");
+        return;
+      }
+
+      /// 2️⃣ طلب الصلاحية
+      LocationPermission permission = await Geolocator.checkPermission();
+
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        Get.snackbar(
+          "Permission Denied",
+          "Location permission permanently denied",
+        );
+        return;
+      }
+
+      /// 3️⃣ الحصول على الموقع
+      Position position = await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.high,
+      );
+
+      double lat = position.latitude;
+      double lng = position.longitude;
+
+      /// 4️⃣ إنشاء لينك Google Maps
+      String mapsLink =
+          "https://www.google.com/maps/search/?api=1&query=$lat,$lng";
+
+      /// 5️⃣ مشاركة الموقع
+      await Share.share(
+        "🚨 Emergency! This is my current location:\n$mapsLink",
+      );
+    } catch (e) {
+      Get.snackbar("Error", "Failed to get location");
     }
   }
 }

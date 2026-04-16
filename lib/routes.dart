@@ -9,6 +9,7 @@ import 'package:caremate/view/screen/auth/signup/verfy_code_signup.dart';
 import 'package:caremate/view/screen/auth/signup/verify_waiting_page.dart';
 import 'package:caremate/view/screen/chatbot.dart';
 import 'package:caremate/view/screen/find_doctor.dart';
+import 'package:caremate/view/screen/follow_ups_page.dart';
 import 'package:caremate/view/screen/home.dart';
 import 'package:caremate/view/screen/lab/lab_test.dart';
 import 'package:caremate/view/screen/langage.dart';
@@ -76,7 +77,7 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: "/terms_page", page: () => TermsPage()),
   GetPage(name: "/change_pass", page: () => ChangePasswordPage()),
   GetPage(name: "/edit_profile", page: () => EditProfilePage()),
-
+  GetPage(name: "/follow-up", page: () => FollowUpsPage()),
   // GetPage(name: "/verify-waiting", page: () => VerifyWaitingPage()),
   // GetPage(name: "/complete-profile", page: () => CompleteProfileScreen()),
 ];

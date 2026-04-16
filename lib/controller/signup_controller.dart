@@ -128,6 +128,7 @@ class SignUpController extends GetxController {
       final res = await supabase.auth.signUp(
         email: email.text.trim(),
         password: password.text.trim(),
+        data: {'role': 'patient'},
       );
       final birthDate = selectedDate.value!;
       int age = DateTime.now().year - birthDate.year;

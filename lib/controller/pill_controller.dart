@@ -112,6 +112,7 @@ class PillController extends GetxController {
     pills.removeWhere((e) => e.id == id);
 
     await supabase.from('pills').delete().eq('id', id);
+    Get.find<HomeController>().fetchNextMedicine();
   }
 
   /// ⭐ toggle taken

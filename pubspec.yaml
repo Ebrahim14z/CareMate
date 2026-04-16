@@ -89,6 +89,8 @@ dependencies:
   alarm: ^3.1.0
   audioplayers: ^5.2.1
   app_links: ^3.5.0
+  flutter_timezone: ^3.0.0
+  share_plus: ^7.2.1
 
 
 
