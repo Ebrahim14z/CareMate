@@ -16,6 +16,7 @@ import 'package:caremate/view/screen/langage.dart';
 import 'package:caremate/view/screen/auth/login_page.dart';
 import 'package:caremate/view/screen/auth/signup/signup_page.dart';
 import 'package:caremate/view/screen/medicine_reminder_page.dart';
+import 'package:caremate/view/screen/myappointmentspage.dart';
 import 'package:caremate/view/screen/onboarding.dart';
 import 'package:caremate/view/screen/profile/change_pass_page.dart';
 import 'package:caremate/view/screen/profile/edit_profile.dart';
@@ -78,6 +79,7 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: "/change_pass", page: () => ChangePasswordPage()),
   GetPage(name: "/edit_profile", page: () => EditProfilePage()),
   GetPage(name: "/follow-up", page: () => FollowUpsPage()),
+  GetPage(name: "/follow-appoinment", page: () => MyAppointmentsPage()),
   // GetPage(name: "/verify-waiting", page: () => VerifyWaitingPage()),
   // GetPage(name: "/complete-profile", page: () => CompleteProfileScreen()),
 ];

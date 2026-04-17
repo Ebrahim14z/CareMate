@@ -1,6 +1,7 @@
 import 'package:caremate/controller/homepage_controller.dart';
 import 'package:caremate/data/model/medicine_model.dart';
 import 'package:caremate/view/screen/medicine_reminder_page.dart';
+import 'package:caremate/view/screen/myappointmentspage.dart';
 import 'package:caremate/view/widgets/homepage/app_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -813,8 +814,111 @@ class HomePage extends StatelessWidget {
                   ],
                 );
               }),
+              const SizedBox(height: 30),
 
-              /// ================= HEALTH TIP =================
+              /// ================= UPCOMING APPOINTMENT =================
+              Container(
+                padding: const EdgeInsets.all(18),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.blue.withOpacity(0.08),
+                      blurRadius: 16,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    /// Header Row
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        const Text(
+                          "Upcoming Appointment",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xff1E293B),
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () {
+                            Get.to(() => MyAppointmentsPage());
+                          },
+                          child: const Text(
+                            "See All",
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: Color(0xff2563EB),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 15),
+
+                    /// Appointment Card
+                    Row(
+                      children: [
+                        Container(
+                          width: 56,
+                          height: 56,
+                          decoration: BoxDecoration(
+                            color: const Color(0xffEEF4FF),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: const Icon(
+                            Icons.calendar_today,
+                            color: Color(0xff2563EB),
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+
+                        /// Appointment Details
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: const [
+                              Text(
+                                "Dr. Ahmed Mohamed",
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                  color: Color(0xff1E293B),
+                                ),
+                              ),
+                              SizedBox(height: 4),
+                              Text(
+                                "Cardiology",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: Color(0xff64748B),
+                                ),
+                              ),
+                              SizedBox(height: 4),
+                              Text(
+                                "25 July - 4:30 PM",
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: Color(0xff2563EB),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+
               const SizedBox(height: 30),
 
               Container(

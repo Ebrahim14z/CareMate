@@ -5,6 +5,7 @@ import 'package:caremate/view/screen/diagonsisScreen.dart';
 import 'package:caremate/view/screen/find_doctor.dart';
 import 'package:caremate/view/screen/follow_ups_page.dart';
 import 'package:caremate/view/screen/home.dart';
+import 'package:caremate/view/screen/myappointmentspage.dart';
 import 'package:caremate/view/screen/profile/profile.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -26,6 +27,7 @@ class HomeController extends GetxController {
     FindDoctorPage(),
     Profile(),
     FollowUpsPage(),
+    MyAppointmentsPage(),
   ];
   RxInt currentIndex = 0.obs;
 
@@ -38,6 +40,10 @@ class HomeController extends GetxController {
     }
     if (index == 2) {
       await Get.toNamed("/follow-up");
+      currentIndex.value = 0;
+    }
+    if (index == 3) {
+      await Get.toNamed("/follow-appoinment");
       currentIndex.value = 0;
     }
   }
