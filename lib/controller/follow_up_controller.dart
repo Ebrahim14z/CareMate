@@ -18,18 +18,58 @@ class FollowUpController extends GetxController {
   // ==========================
   // 📥 Fetch Follow Ups
   // ==========================
+  // Future<void> fetchFollowUps() async {
+  //   try {
+  //     isLoading.value = true;
+
+  //     print("🔥 FETCH STARTED");
+
+  //     final response = await supabase
+  //         .from('follow_up_requests')
+  //         .select('''
+  //     *,
+  //     follow_up_questions!follow_up_questions_request_id_fkey(*)
+  //   ''')
+  //         .eq('patient_id', user!.id)
+  //         .order('created_at', ascending: false);
+
+  //     followUps.value = response;
+  //   } catch (e) {
+  //     print("🔥 ERROR: $e");
+  //     Get.snackbar("Error", "Failed to load follow-ups");
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
   Future<void> fetchFollowUps() async {
     try {
       isLoading.value = true;
 
-      final response = await supabase
+      // جيب الـ follow_up_requests الأول
+      final requestsResponse = await supabase
           .from('follow_up_requests')
-          .select('*, follow_up_questions(*)')
+          .select('*')
           .eq('patient_id', user!.id)
           .order('created_at', ascending: false);
 
-      followUps.value = response;
+      print("=== REQUESTS: $requestsResponse ===");
+
+      // جيب الأسئلة لكل request بشكل منفصل
+      List finalList = [];
+      for (final request in requestsResponse) {
+        final questions = await supabase
+            .from('follow_up_questions')
+            .select('*')
+            .eq('request_id', request['id']);
+
+        print("=== QUESTIONS FOR ${request['id']}: $questions ===");
+
+        finalList.add({...request, 'follow_up_questions': questions});
+      }
+
+      followUps.value = finalList;
     } catch (e) {
+      print("🔥 ERROR: $e");
       Get.snackbar("Error", "Failed to load follow-ups");
     } finally {
       isLoading.value = false;

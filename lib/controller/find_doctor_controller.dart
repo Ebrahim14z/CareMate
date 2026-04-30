@@ -65,4 +65,49 @@ class FindDoctorController extends GetxController {
 
     update();
   }
+
+  Future<DateTime?> pickAppointmentDateTime(BuildContext context) async {
+    final date = await showDatePicker(
+      context: context,
+      firstDate: DateTime.now(),
+      lastDate: DateTime(2030),
+      initialDate: DateTime.now(),
+    );
+
+    if (date == null) return null;
+
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+    );
+
+    if (time == null) return null;
+
+    return DateTime(date.year, date.month, date.day, time.hour, time.minute);
+  }
+
+  Future<void> bookAppointment({
+    required String doctorId,
+    required DateTime dateTime,
+  }) async {
+    try {
+      final user = supabase.auth.currentUser;
+
+      if (user == null) {
+        Get.snackbar("Error", "You must login first");
+        return;
+      }
+
+      await supabase.from("appointments").insert({
+        "doctor_id": doctorId,
+        "patient_id": user.id,
+        "appointment_time": dateTime.toIso8601String(),
+        "status": "pending",
+      });
+
+      Get.snackbar("Success", "Appointment booked successfully");
+    } catch (e) {
+      Get.snackbar("Error", e.toString());
+    }
+  }
 }

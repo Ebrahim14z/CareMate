@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:alarm/alarm.dart';
 import 'package:caremate/controller/auth_controller.dart';
 import 'package:caremate/controller/find_doctor_controller.dart';
+import 'package:caremate/controller/notification_controller.dart';
 import 'package:caremate/controller/pill_controller.dart';
 import 'package:caremate/core/services/deep_link_service.dart';
 import 'package:caremate/core/services/notification_service.dart';
@@ -48,7 +49,6 @@ Future<void> main() async {
   // final controller1 = Get.put(FindDoctorController());
   tz.initializeTimeZones();
   tz.setLocalLocation(tz.getLocation('Africa/Cairo'));
-
   await NotificationService.init();
 
   await NotificationService.requestPermission();

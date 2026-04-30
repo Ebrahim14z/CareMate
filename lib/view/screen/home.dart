@@ -1,7 +1,9 @@
 import 'package:caremate/controller/homepage_controller.dart';
+import 'package:caremate/controller/notification_controller.dart';
 import 'package:caremate/data/model/medicine_model.dart';
 import 'package:caremate/view/screen/medicine_reminder_page.dart';
 import 'package:caremate/view/screen/myappointmentspage.dart';
+import 'package:caremate/view/screen/notification.dart';
 import 'package:caremate/view/widgets/homepage/app_drawer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -11,7 +13,7 @@ class HomePage extends StatelessWidget {
   HomePage({super.key});
 
   final HomeController controller = Get.put(HomeController());
-
+  final notificationController = Get.find<NotificationController>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -36,6 +38,47 @@ class HomePage extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: const IconThemeData(color: Colors.black),
+        actions: [
+          GetX<NotificationController>(
+            builder: (controller) {
+              return SizedBox(
+                width: 48,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.notifications, color: Colors.blue),
+                      onPressed: () {
+                        Get.to(() => NotificationPage());
+                      },
+                    ),
+
+                    /// 🔴 Notification Badge
+                    if (controller.unreadCount > 0)
+                      Positioned(
+                        right: 10,
+                        top: 10,
+                        child: Container(
+                          padding: const EdgeInsets.all(4),
+                          decoration: const BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Text(
+                            controller.unreadCount.toString(),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
       ),
 
       body: SafeArea(

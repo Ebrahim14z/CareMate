@@ -189,6 +189,34 @@ class DoctorCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 39, 11, 247),
+                      padding: const EdgeInsets.symmetric(vertical: 12),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                    onPressed: () async {
+                      final dateTime = await controller.pickAppointmentDateTime(
+                        context,
+                      );
+
+                      if (dateTime != null) {
+                        controller.bookAppointment(
+                          doctorId: doctor.userId,
+                          dateTime: dateTime,
+                        );
+                      }
+                    },
+                    child: const Text(
+                      "Book Appointment",
+                      style: TextStyle(color: Colors.white),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),

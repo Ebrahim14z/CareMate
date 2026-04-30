@@ -1,72 +1,3 @@
-// import 'package:caremate/controller/appointment_controller..dart';
-// import 'package:flutter/material.dart';
-// import 'package:flutter/widgets.dart';
-// import 'package:get/get.dart';
-// import 'package:get/get_core/src/get_main.dart';
-
-// class MyAppointmentsPage extends StatelessWidget {
-//   const MyAppointmentsPage({super.key});
-
-//   @override
-//   Widget build(BuildContext context) {
-//     Get.put(MyAppointmentsController());
-
-//     return Scaffold(
-//       appBar: AppBar(title: const Text("My Appointments")),
-//       body: GetBuilder<MyAppointmentsController>(
-//         builder: (controller) {
-//           if (controller.isLoading) {
-//             return const Center(child: CircularProgressIndicator());
-//           }
-
-//           if (controller.appointments.isEmpty) {
-//             return const Center(child: Text("No Appointments Yet"));
-//           }
-
-//           return ListView.builder(
-//             itemCount: controller.appointments.length,
-//             itemBuilder: (context, index) {
-//               final appointment = controller.appointments[index];
-
-//               return Card(
-//                 child: ListTile(
-//                   title: Text(appointment["doctor_name"] ?? "Unknown Doctor"),
-//                   subtitle: Column(
-//                     crossAxisAlignment: CrossAxisAlignment.start,
-//                     children: [
-//                       Text(appointment["appointment_time"]?.toString() ?? ""),
-//                       Text(
-//                         appointment["status"] ?? "",
-//                         style: TextStyle(
-//                           color: getStatusColor(appointment["status"] ?? ""),
-//                           fontWeight: FontWeight.bold,
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//               );
-//             },
-//           );
-//         },
-//       ),
-//     );
-//   }
-
-//   Color getStatusColor(String status) {
-//     switch (status) {
-//       case "confirmed":
-//         return Colors.green;
-//       case "cancelled":
-//         return Colors.red;
-//       case "completed":
-//         return Colors.blue;
-//       default:
-//         return Colors.orange;
-//     }
-//   }
-// }
-
 import 'package:caremate/controller/appointment_controller..dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -173,140 +104,169 @@ class MyAppointmentsPage extends StatelessWidget {
                 formattedDate = rawTime;
               }
 
-              return Container(
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.blue.withOpacity(0.07),
-                      blurRadius: 14,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  children: [
-                    // Top color bar حسب الـ status
-                    Container(
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: _getStatusColor(status),
-                        borderRadius: const BorderRadius.only(
-                          topLeft: Radius.circular(20),
-                          topRight: Radius.circular(20),
+              return Stack(
+                children: [
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.blue.withOpacity(0.07),
+                          blurRadius: 14,
+                          offset: const Offset(0, 4),
                         ),
-                      ),
+                      ],
                     ),
-
-                    Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Row(
-                        children: [
-                          // Doctor icon
-                          Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              color: const Color(0xffEEF4FF),
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: const Icon(
-                              Icons.person,
-                              color: Color(0xff2563EB),
-                              size: 28,
+                    child: Column(
+                      children: [
+                        // Top color bar حسب الـ status
+                        Container(
+                          height: 4,
+                          decoration: BoxDecoration(
+                            color: _getStatusColor(status),
+                            borderRadius: const BorderRadius.only(
+                              topLeft: Radius.circular(20),
+                              topRight: Radius.circular(20),
                             ),
                           ),
+                        ),
 
-                          const SizedBox(width: 14),
-
-                          // Info
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  doctorName,
-                                  style: const TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xff1E293B),
-                                  ),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              // Doctor icon
+                              Container(
+                                width: 52,
+                                height: 52,
+                                decoration: BoxDecoration(
+                                  color: const Color(0xffEEF4FF),
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
-                                const SizedBox(height: 6),
-                                Row(
+                                child: const Icon(
+                                  Icons.person,
+                                  color: Color(0xff2563EB),
+                                  size: 28,
+                                ),
+                              ),
+
+                              const SizedBox(width: 14),
+
+                              // Info
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const Icon(
-                                      Icons.calendar_today_outlined,
-                                      size: 13,
-                                      color: Color(0xff94A3B8),
-                                    ),
-                                    const SizedBox(width: 4),
                                     Text(
-                                      formattedDate,
+                                      doctorName,
                                       style: const TextStyle(
-                                        fontSize: 12,
-                                        color: Color(0xff64748B),
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.bold,
+                                        color: Color(0xff1E293B),
                                       ),
                                     ),
-                                    const SizedBox(width: 12),
-                                    const Icon(
-                                      Icons.access_time_rounded,
-                                      size: 13,
-                                      color: Color(0xff94A3B8),
+                                    const SizedBox(height: 6),
+                                    Row(
+                                      children: [
+                                        const Icon(
+                                          Icons.calendar_today_outlined,
+                                          size: 13,
+                                          color: Color(0xff94A3B8),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          formattedDate,
+                                          style: const TextStyle(
+                                            fontSize: 12,
+                                            color: Color(0xff64748B),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 12),
+                                        const Icon(
+                                          Icons.access_time_rounded,
+                                          size: 13,
+                                          color: Color(0xff94A3B8),
+                                        ),
+                                        const SizedBox(width: 4),
+                                        Text(
+                                          formattedTime,
+                                          style: const TextStyle(
+                                            fontSize: 12,
+                                            color: Color(0xff64748B),
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                    const SizedBox(width: 4),
+                                  ],
+                                ),
+                              ),
+
+                              // Status badge
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 6,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: _getStatusColor(
+                                    status,
+                                  ).withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Container(
+                                      width: 6,
+                                      height: 6,
+                                      decoration: BoxDecoration(
+                                        color: _getStatusColor(status),
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 5),
                                     Text(
-                                      formattedTime,
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        color: Color(0xff64748B),
+                                      _capitalizeStatus(status),
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w600,
+                                        color: _getStatusColor(status),
                                       ),
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
+                        ),
+                      ],
+                    ),
+                  ),
 
-                          // Status badge
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: _getStatusColor(status).withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  width: 6,
-                                  height: 6,
-                                  decoration: BoxDecoration(
-                                    color: _getStatusColor(status),
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                                const SizedBox(width: 5),
-                                Text(
-                                  _capitalizeStatus(status),
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w600,
-                                    color: _getStatusColor(status),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                  // 🔴 Delete button (UI only)
+                  Positioned(
+                    top: 8,
+                    right: 8,
+                    child: GestureDetector(
+                      onTap: () {
+                        controller.removeFromUI(index);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: Colors.red.withOpacity(0.1),
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.close,
+                          size: 16,
+                          color: Colors.red,
+                        ),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               );
             },
           );

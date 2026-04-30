@@ -147,4 +147,9 @@ class MyAppointmentsController extends GetxController {
       update();
     }
   }
+
+  void removeFromUI(int index) {
+    appointments.removeAt(index);
+    update(); // علشان يحصل rebuild
+  }
 }

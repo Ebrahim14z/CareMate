@@ -1,3 +1,4 @@
+import 'package:caremate/controller/notification_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -49,6 +50,7 @@ class LoginController extends GetxController {
             "age": Get.arguments["age"],
           });
         }
+        Get.put(NotificationController(), permanent: true);
         Get.offNamed("/homepage");
       }
     } on AuthException catch (e) {
