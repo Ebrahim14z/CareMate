@@ -19,7 +19,7 @@ class HomeController extends GetxController {
   RxString username = "".obs;
   final supabase = Supabase.instance.client;
   var searchText = "".obs;
-
+  final nextAppointment = Rxn<Map<String, dynamic>>();
   final nextMedicine = Rxn<Map<String, dynamic>>();
   final isLoading = false.obs;
   final List<Widget> pages = [
@@ -88,7 +88,7 @@ class HomeController extends GetxController {
   void onInit() {
     getUserName();
     fetchNextMedicine();
-
+    fetchNextAppointment();
     super.onInit();
   }
 
@@ -253,6 +253,48 @@ class HomeController extends GetxController {
       );
     } catch (e) {
       Get.snackbar("Error", "Failed to get location");
+    }
+  }
+
+  Future<void> fetchNextAppointment() async {
+    try {
+      final userId = Supabase.instance.client.auth.currentUser?.id;
+      if (userId == null) return;
+
+      final appointmentsResponse = await Supabase.instance.client
+          .from('appointments')
+          .select()
+          .eq('patient_id', userId)
+          .neq('status', 'cancelled')
+          .order('appointment_time', ascending: true);
+
+      final doctorsResponse = await Supabase.instance.client
+          .from('doctors')
+          .select('user_id, full_name');
+
+      List<Map<String, dynamic>> appointments = List<Map<String, dynamic>>.from(
+        appointmentsResponse,
+      );
+
+      Map<String, String> doctorMap = {
+        for (var doc in doctorsResponse) doc['user_id']: doc['full_name'],
+      };
+
+      for (var appointment in appointments) {
+        appointment['doctor_name'] =
+            doctorMap[appointment['doctor_id']] ?? "Unknown Doctor";
+      }
+
+      // جيب أقرب موعد من دلوقتي
+      final now = DateTime.now();
+      final upcoming = appointments.where((a) {
+        final time = DateTime.tryParse(a['appointment_time'] ?? '');
+        return time != null && time.isAfter(now);
+      }).toList();
+
+      nextAppointment.value = upcoming.isNotEmpty ? upcoming.first : null;
+    } catch (e) {
+      print("Error fetching next appointment: $e");
     }
   }
 }

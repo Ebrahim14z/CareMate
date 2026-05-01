@@ -860,107 +860,179 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 30),
 
               /// ================= UPCOMING APPOINTMENT =================
-              Container(
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(20),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.blue.withOpacity(0.08),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    /// Header Row
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          "Upcoming Appointment",
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xff1E293B),
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            Get.to(() => MyAppointmentsPage());
-                          },
-                          child: const Text(
-                            "See All",
+              Obx(() {
+                final appointment = controller.nextAppointment.value;
+
+                return Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.blue.withOpacity(0.08),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Header
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            "Upcoming Appointment",
                             style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Color(0xff2563EB),
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xff1E293B),
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-
-                    const SizedBox(height: 15),
-
-                    /// Appointment Card
-                    Row(
-                      children: [
-                        Container(
-                          width: 56,
-                          height: 56,
-                          decoration: BoxDecoration(
-                            color: const Color(0xffEEF4FF),
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: const Icon(
-                            Icons.calendar_today,
-                            color: Color(0xff2563EB),
-                          ),
-                        ),
-                        const SizedBox(width: 14),
-
-                        /// Appointment Details
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: const [
-                              Text(
-                                "Dr. Ahmed Mohamed",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
-                                  color: Color(0xff1E293B),
-                                ),
+                          GestureDetector(
+                            onTap: () => Get.to(() => MyAppointmentsPage()),
+                            child: const Text(
+                              "See All",
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: Color(0xff2563EB),
                               ),
-                              SizedBox(height: 4),
-                              Text(
-                                "Cardiology",
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: Color(0xff64748B),
-                                ),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 15),
+
+                      // ===== Empty State =====
+                      if (appointment == null)
+                        Column(
+                          children: [
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(vertical: 20),
+                              decoration: BoxDecoration(
+                                color: const Color(0xffF8FAFF),
+                                borderRadius: BorderRadius.circular(14),
                               ),
-                              SizedBox(height: 4),
-                              Text(
-                                "25 July - 4:30 PM",
+                              child: Column(
+                                children: [
+                                  Container(
+                                    width: 52,
+                                    height: 52,
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xffEEF4FF),
+                                      borderRadius: BorderRadius.circular(14),
+                                    ),
+                                    child: const Icon(
+                                      Icons.calendar_today_outlined,
+                                      color: Color(0xff2563EB),
+                                      size: 26,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 10),
+                                  const Text(
+                                    "No Upcoming Appointments",
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xff1E293B),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  const Text(
+                                    "You have no scheduled appointments.",
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Color(0xff94A3B8),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+
+                      // ===== Appointment Card =====
+                      if (appointment != null)
+                        Row(
+                          children: [
+                            Container(
+                              width: 56,
+                              height: 56,
+                              decoration: BoxDecoration(
+                                color: const Color(0xffEEF4FF),
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: const Icon(
+                                Icons.person,
+                                color: Color(0xff2563EB),
+                                size: 28,
+                              ),
+                            ),
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    appointment['doctor_name'] ??
+                                        "Unknown Doctor",
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15,
+                                      color: Color(0xff1E293B),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    appointment['status'] ?? "",
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      color: Color(0xff64748B),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    _formatAppointmentTime(
+                                      appointment['appointment_time'] ?? "",
+                                    ),
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      color: Color(0xff2563EB),
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: const Color(0xffFFFBEB),
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: const Text(
+                                "Upcoming",
                                 style: TextStyle(
-                                  fontSize: 13,
-                                  color: Color(0xff2563EB),
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w600,
+                                  color: Color(0xffF59E0B),
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
+                    ],
+                  ),
+                );
+              }),
 
               const SizedBox(height: 30),
 
@@ -1336,4 +1408,20 @@ Widget _emergencyTile({
       onTap: onTap,
     ),
   );
+}
+
+String _formatAppointmentTime(String rawTime) {
+  try {
+    final dt = DateTime.parse(rawTime);
+    final day = dt.day.toString().padLeft(2, '0');
+    final month = dt.month.toString().padLeft(2, '0');
+    final year = dt.year;
+    final hour = dt.hour;
+    final minute = dt.minute.toString().padLeft(2, '0');
+    final period = hour >= 12 ? "PM" : "AM";
+    final displayHour = hour > 12 ? hour - 12 : (hour == 0 ? 12 : hour);
+    return "$day/$month/$year - $displayHour:$minute $period";
+  } catch (_) {
+    return rawTime;
+  }
 }
