@@ -439,6 +439,7 @@ class DoctorCard extends StatelessWidget {
                   onTap: () async {
                     final dateTime = await controller.pickAppointmentDateTime(
                       context,
+                      doctor.userId, // ← أضيف الـ doctorId
                     );
                     if (dateTime != null) {
                       controller.bookAppointment(

@@ -92,24 +92,72 @@ class HomeController extends GetxController {
     super.onInit();
   }
 
+  // Future<void> fetchNextMedicine() async {
+  //   try {
+  //     isLoading.value = true;
+
+  //     final userId = Supabase.instance.client.auth.currentUser?.id;
+  //     print("=== USER ID: $userId ===");
+
+  //     if (userId == null) {
+  //       print("=== NO USER ===");
+  //       return;
+  //     }
+
+  //     final response = await Supabase.instance.client
+  //         .from('pills')
+  //         .select('name, time')
+  //         .eq('user_id', userId); // ← هنا كان غلط كنت حاطط 'id' بدل 'user_id'
+
+  //     print("=== RESPONSE: $response ===");
+
+  //     final now = TimeOfDay.now();
+  //     final nowMinutes = now.hour * 60 + now.minute;
+
+  //     Map<String, dynamic>? closest;
+  //     int minDiff = 9999;
+
+  //     for (final pill in response) {
+  //       final parts = (pill["time"] as String).split(":");
+  //       final hour = int.tryParse(parts[0]) ?? 0;
+  //       final minute = int.tryParse(parts[1]) ?? 0;
+  //       final pillMinutes = hour * 60 + minute;
+  //       final diff = pillMinutes - nowMinutes;
+
+  //       if (diff >= 0 && diff < minDiff) {
+  //         minDiff = diff;
+  //         closest = {"name": pill["name"], "time": _formatTime(hour, minute)};
+  //       }
+  //     }
+
+  //     if (closest == null && response.isNotEmpty) {
+  //       final parts = (response[0]["time"] as String).split(":");
+  //       final hour = int.tryParse(parts[0]) ?? 0;
+  //       final minute = int.tryParse(parts[1]) ?? 0;
+  //       closest = {
+  //         "name": response[0]["name"],
+  //         "time": _formatTime(hour, minute),
+  //       };
+  //     }
+
+  //     nextMedicine.value = closest;
+  //   } catch (e) {
+  //     print("=== ERROR: $e ===");
+  //   } finally {
+  //     isLoading.value = false;
+  //   }
+  // }
   Future<void> fetchNextMedicine() async {
     try {
       isLoading.value = true;
 
       final userId = Supabase.instance.client.auth.currentUser?.id;
-      print("=== USER ID: $userId ===");
-
-      if (userId == null) {
-        print("=== NO USER ===");
-        return;
-      }
+      if (userId == null) return;
 
       final response = await Supabase.instance.client
           .from('pills')
           .select('name, time')
-          .eq('user_id', userId); // ← هنا كان غلط كنت حاطط 'id' بدل 'user_id'
-
-      print("=== RESPONSE: $response ===");
+          .eq('user_id', userId);
 
       final now = TimeOfDay.now();
       final nowMinutes = now.hour * 60 + now.minute;
@@ -124,25 +172,17 @@ class HomeController extends GetxController {
         final pillMinutes = hour * 60 + minute;
         final diff = pillMinutes - nowMinutes;
 
+        // بس الأدوية اللي لسه معادها ما جاش
         if (diff >= 0 && diff < minDiff) {
           minDiff = diff;
           closest = {"name": pill["name"], "time": _formatTime(hour, minute)};
         }
       }
 
-      if (closest == null && response.isNotEmpty) {
-        final parts = (response[0]["time"] as String).split(":");
-        final hour = int.tryParse(parts[0]) ?? 0;
-        final minute = int.tryParse(parts[1]) ?? 0;
-        closest = {
-          "name": response[0]["name"],
-          "time": _formatTime(hour, minute),
-        };
-      }
-
+      // لو مفيش دواء بعد دلوقتي → null → هيظهر No Medicine
       nextMedicine.value = closest;
     } catch (e) {
-      print("=== ERROR: $e ===");
+      print("Error: $e");
     } finally {
       isLoading.value = false;
     }
