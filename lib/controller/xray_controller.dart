@@ -191,4 +191,9 @@ class XrayController extends GetxController {
   void goToFind_doctor() {
     Get.toNamed("/lab_test");
   }
+
+  Future<void> deleteHistory(String id) async {
+    await supabase.from("xray_history").delete().eq("id", id);
+    // fetchHistory();
+  }
 }

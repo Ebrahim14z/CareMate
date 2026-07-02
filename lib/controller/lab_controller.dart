@@ -230,6 +230,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:dio/dio.dart' as dio;
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:path_provider/path_provider.dart';
 
 class LabTestController extends GetxController {
   final ImagePicker _picker = ImagePicker();
@@ -303,12 +304,30 @@ class LabTestController extends GetxController {
   /// ================= PICK IMAGE =================
   Future<void> pickFromCamera() async {
     final XFile? image = await _picker.pickImage(source: ImageSource.camera);
-    if (image != null) selectedImage.value = File(image.path);
+
+    if (image != null) {
+      final appDir = await getApplicationDocumentsDirectory();
+
+      final savedImage = await File(
+        image.path,
+      ).copy('${appDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg');
+
+      selectedImage.value = savedImage;
+    }
   }
 
   Future<void> pickFromGallery() async {
     final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
-    if (image != null) selectedImage.value = File(image.path);
+
+    if (image != null) {
+      final appDir = await getApplicationDocumentsDirectory();
+
+      final savedImage = await File(
+        image.path,
+      ).copy('${appDir.path}/${DateTime.now().millisecondsSinceEpoch}.jpg');
+
+      selectedImage.value = savedImage;
+    }
   }
 
   void deleteImage() {
@@ -318,34 +337,81 @@ class LabTestController extends GetxController {
   }
 
   /// ================= SAVE =================
+  // Future<void> saveDiagnosis() async {
+  //   try {
+  //     final user = supabase.auth.currentUser;
+
+  //     await supabase.from("lab_history").insert({
+  //       "user_id": user!.id,
+  //       "diagnosis": diagnosis.value,
+  //     });
+
+  //     Get.snackbar("Saved", "Diagnosis saved successfully");
+  //     // fetchHistory();
+  //   } catch (e) {
+  //     Get.snackbar("Error", e.toString());
+  //   }
+  // }
+
   Future<void> saveDiagnosis() async {
     try {
       final user = supabase.auth.currentUser;
 
-      await supabase.from("lab_history").insert({
-        "user_id": user!.id,
-        "diagnosis": diagnosis.value,
-      });
+      if (user == null) {
+        Get.snackbar("Error", "User not found");
+        return;
+      }
 
+      if (selectedImage.value == null) {
+        Get.snackbar("Error", "No image selected");
+        return;
+      }
+
+      final imageFile = selectedImage.value!;
+
+      final exists = await imageFile.exists();
+
+      print("PATH = ${imageFile.path}");
+      print("EXISTS = $exists");
+
+      if (!exists) {
+        Get.snackbar("Error", "Image file not found");
+        return;
+      }
+
+      final fileName =
+          "${user.id}_${DateTime.now().millisecondsSinceEpoch}.jpg";
+
+      await supabase.storage.from('lab-results').upload(fileName, imageFile);
+
+      final imageUrl = supabase.storage
+          .from('lab-results')
+          .getPublicUrl(fileName);
+
+      await supabase.from("lab_history").insert({
+        "user_id": user.id,
+        "diagnosis": diagnosis.value,
+        "image_url": imageUrl,
+      });
+      await fetchHistory();
       Get.snackbar("Saved", "Diagnosis saved successfully");
-      // fetchHistory();
     } catch (e) {
+      print("SAVE ERROR = $e");
       Get.snackbar("Error", e.toString());
     }
   }
 
-  /// ================= FETCH HISTORY =================
-  // Future<void> fetchHistory() async {
-  //   final user = supabase.auth.currentUser;
+  Future<void> fetchHistory() async {
+    final user = supabase.auth.currentUser;
 
-  //   final response = await supabase
-  //       .from("lab_history")
-  //       .select()
-  //       .eq("user_id", user!.id)
-  //       .order("created_at", ascending: false);
+    final response = await supabase
+        .from("lab_history")
+        .select()
+        .eq("user_id", user!.id)
+        .order("created_at", ascending: false);
 
-  //   historyList.value = response;
-  // }
+    historyList.value = response;
+  }
 
   /// ================= DELETE =================
   Future<void> deleteHistory(String id) async {
@@ -368,7 +434,7 @@ class LabTestController extends GetxController {
 
   @override
   void onInit() {
-    // fetchHistory();
+    fetchHistory();
     super.onInit();
   }
 }

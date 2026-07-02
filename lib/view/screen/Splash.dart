@@ -1,8 +1,49 @@
-import 'package:caremate/core/constant/color.dart';
+// import 'package:caremate/core/constant/color.dart';
+// import 'package:caremate/core/constant/imageasset.dart';
+// import 'package:flutter/material.dart';
+// import 'package:get/get.dart';
+// import 'dart:async';
+
+// class splash extends StatefulWidget {
+//   const splash({super.key});
+
+//   @override
+//   State<splash> createState() => _splashState();
+// }
+
+// class _splashState extends State<splash> {
+//   @override
+//   void initState() {
+//     super.initState();
+//     Timer(Duration(seconds: 3), () {
+//       Get.offNamed("onboarding");
+//     });
+//   }
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Scaffold(
+//       body: Container(
+//         decoration: BoxDecoration(color: Colors.white),
+//         height: 1000,
+//         width: 700,
+//         child: Image.asset(
+//           Appimageasset.logo,
+//           width: 300,
+//           height: 300,
+//           fit: BoxFit.contain,
+//         ),
+//       ),
+//     );
+//   }
+// }
+
+import 'dart:async';
 import 'package:caremate/core/constant/imageasset.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'dart:async';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 class splash extends StatefulWidget {
   const splash({super.key});
@@ -15,18 +56,41 @@ class _splashState extends State<splash> {
   @override
   void initState() {
     super.initState();
-    Timer(Duration(seconds: 3), () {
-      Get.offNamed("language");
-    });
+    checkAppState();
+  }
+
+  Future<void> checkAppState() async {
+    await Future.delayed(const Duration(seconds: 3));
+
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+
+    bool isFirstTime = prefs.getBool("first_time") ?? true;
+
+    // أول مرة
+    if (isFirstTime) {
+      await prefs.setBool("first_time", false);
+
+      Get.offNamed("onboarding");
+      return;
+    }
+
+    // نشوف هل user مسجل دخول
+    final session = Supabase.instance.client.auth.currentSession;
+
+    if (session != null) {
+      Get.offNamed("/homepage");
+    } else {
+      Get.offNamed("/login");
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: BoxDecoration(color: Colors.white),
-        height: 1000,
-        width: 700,
+        color: Colors.white,
+        width: double.infinity,
+        height: double.infinity,
         child: Image.asset(
           Appimageasset.logo,
           width: 300,

@@ -233,49 +233,201 @@ class XrayScreen extends StatelessWidget {
       ),
       endDrawer: Drawer(
         child: SafeArea(
-          child: Obx(() {
-            if (controller.historyList.isEmpty) {
-              return const Center(child: Text("No history yet"));
-            }
-
-            return ListView.builder(
-              itemCount: controller.historyList.length,
-              itemBuilder: (context, index) {
-                final item = controller.historyList[index];
-
-                return ListTile(
-                  leading: ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.network(
-                      item['image_url'],
-                      width: 50,
-                      height: 50,
-                      fit: BoxFit.cover,
-                    ),
+          child: Column(
+            children: [
+              // Header
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xff2563EB), Color(0xff60A5FA)],
                   ),
-                  title: Text(
-                    item['diagnosis'],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                ),
+                child: const Text(
+                  "Analysis History",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
                   ),
-                  subtitle: Text(item['created_at'].toString()),
-                  onTap: () {
-                    /// ممكن تفتح التفاصيل
-                    Get.back();
-                    Get.dialog(
-                      AiResultCard2(
-                        diagnosis: item['diagnosis'],
-                        onFindDoctor: () {},
-                        onClose: () {
-                          controller.closeResult();
-                        },
+                ),
+              ),
+
+              // List
+              Expanded(
+                child: Obx(() {
+                  if (controller.historyList.isEmpty) {
+                    return const Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.history,
+                            size: 48,
+                            color: Color(0xff94A3B8),
+                          ),
+                          SizedBox(height: 12),
+                          Text(
+                            "No history yet",
+                            style: TextStyle(color: Color(0xff94A3B8)),
+                          ),
+                        ],
                       ),
                     );
-                  },
-                );
-              },
-            );
-          }),
+                  }
+
+                  return ListView.separated(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: controller.historyList.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final item = controller.historyList[index];
+                      final imageUrl = item['image_url'] ?? "";
+                      final diagnosis = item['diagnosis'] ?? "";
+                      final createdAt = item['created_at']?.toString() ?? "";
+
+                      return GestureDetector(
+                        onTap: () async {
+                          Get.back();
+
+                          await Future.delayed(
+                            const Duration(milliseconds: 300),
+                          );
+
+                          Get.dialog(
+                            AiResultCard2(
+                              diagnosis: item['diagnosis'],
+                              imageUrl: item['image_url'],
+                              date: item['created_at'].toString(),
+
+                              onDelete: () {
+                                controller.deleteHistory(item['id']);
+                                Get.back();
+                              },
+
+                              onClose: () {
+                                Get.back();
+                              },
+                            ),
+                          );
+                        },
+
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.blue.withOpacity(0.06),
+                                blurRadius: 10,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            children: [
+                              // Image
+                              ClipRRect(
+                                borderRadius: const BorderRadius.only(
+                                  topLeft: Radius.circular(16),
+                                  bottomLeft: Radius.circular(16),
+                                ),
+                                child: imageUrl.isNotEmpty
+                                    ? Image.network(
+                                        imageUrl,
+                                        width: 80,
+                                        height: 80,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) => Container(
+                                          width: 80,
+                                          height: 80,
+                                          color: const Color(0xffEEF4FF),
+                                          child: const Icon(
+                                            Icons.image_not_supported,
+                                            color: Color(0xff94A3B8),
+                                          ),
+                                        ),
+                                      )
+                                    : Container(
+                                        width: 80,
+                                        height: 80,
+                                        color: const Color(0xffEEF4FF),
+                                        child: const Icon(
+                                          Icons.image,
+                                          color: Color(0xff94A3B8),
+                                        ),
+                                      ),
+                              ),
+
+                              const SizedBox(width: 12),
+
+                              // Diagnosis + Date
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        diagnosis,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff1E293B),
+                                        ),
+                                      ),
+
+                                      const SizedBox(height: 6),
+
+                                      Row(
+                                        children: [
+                                          const Icon(
+                                            Icons.calendar_today_outlined,
+                                            size: 12,
+                                            color: Color(0xff94A3B8),
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Expanded(
+                                            child: Text(
+                                              createdAt,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 11,
+                                                color: Color(0xff94A3B8),
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+
+                              const Padding(
+                                padding: EdgeInsets.only(right: 12),
+                                child: Icon(
+                                  Icons.chevron_right,
+                                  color: Color(0xff94A3B8),
+                                  size: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                }),
+              ),
+            ],
+          ),
         ),
       ),
       body: SingleChildScrollView(
@@ -355,7 +507,6 @@ class XrayScreen extends StatelessWidget {
                         children: [
                           AiResultCard(
                             diagnosis: controller.diagnosisResult.value,
-                            onFindDoctor: () {},
                           ),
                           const SizedBox(height: 12),
                           ElevatedButton.icon(

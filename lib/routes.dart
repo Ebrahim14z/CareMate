@@ -34,7 +34,7 @@ import 'package:get/get_navigation/src/routes/get_route.dart';
 import 'package:get/get_navigation/src/routes/transitions_type.dart';
 
 List<GetPage<dynamic>>? routes = [
-  GetPage(name: "/", page: () => LoginPage()),
+  GetPage(name: "/", page: () => splash()),
   GetPage(name: "/language", page: () => LanguagePage()),
   GetPage(name: "/login", page: () => LoginPage()),
   GetPage(

@@ -602,7 +602,7 @@ class HomePage extends StatelessWidget {
                                     "Medicine Reminder",
                                     style: TextStyle(
                                       fontWeight: FontWeight.w600,
-                                      fontSize: 15,
+                                      fontSize: 12,
                                       color: Color(0xff1E293B),
                                     ),
                                   ),
@@ -986,6 +986,9 @@ class HomePage extends StatelessWidget {
                                       fontSize: 15,
                                       color: Color(0xff1E293B),
                                     ),
+                                    overflow:
+                                        TextOverflow.ellipsis, // ← أضيف دي
+                                    maxLines: 1, // ← أضيف دي
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
@@ -1001,17 +1004,20 @@ class HomePage extends StatelessWidget {
                                       appointment['appointment_time'] ?? "",
                                     ),
                                     style: const TextStyle(
-                                      fontSize: 13,
+                                      fontSize: 12, // ← صغّرت الـ font شوية
                                       color: Color(0xff2563EB),
                                       fontWeight: FontWeight.w600,
                                     ),
+                                    overflow:
+                                        TextOverflow.ellipsis, // ← أضيف دي
                                   ),
                                 ],
                               ),
                             ),
+                            const SizedBox(width: 8), // ← أضيف دي
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
+                                horizontal: 8, // ← قللت الـ padding
                                 vertical: 6,
                               ),
                               decoration: BoxDecoration(
@@ -1036,6 +1042,106 @@ class HomePage extends StatelessWidget {
 
               const SizedBox(height: 30),
 
+              // Container(
+              //   padding: const EdgeInsets.all(18),
+              //   decoration: BoxDecoration(
+              //     color: Colors.white,
+              //     borderRadius: BorderRadius.circular(20),
+              //     boxShadow: [
+              //       BoxShadow(
+              //         color: Colors.blue.withOpacity(0.08),
+              //         blurRadius: 16,
+              //         offset: const Offset(0, 4),
+              //       ),
+              //     ],
+              //   ),
+              //   child: Row(
+              //     children: [
+              //       Expanded(
+              //         child: Column(
+              //           crossAxisAlignment: CrossAxisAlignment.start,
+              //           children: [
+              //             Row(
+              //               children: [
+              //                 Container(
+              //                   padding: const EdgeInsets.all(7),
+              //                   decoration: BoxDecoration(
+              //                     color: const Color(0xffEEF4FF),
+              //                     borderRadius: BorderRadius.circular(10),
+              //                   ),
+              //                   child: const Icon(
+              //                     Icons.mark_email_read_outlined,
+              //                     color: Color(0xff2563EB),
+              //                     size: 18,
+              //                   ),
+              //                 ),
+              //                 const SizedBox(width: 10),
+              //                 const Text(
+              //                   "Doctor Review",
+              //                   style: TextStyle(
+              //                     fontSize: 16,
+              //                     fontWeight: FontWeight.bold,
+              //                     color: Color(0xff1E293B),
+              //                   ),
+              //                 ),
+              //               ],
+              //             ),
+
+              //             const SizedBox(height: 10),
+
+              //             const Text(
+              //               "Your analysis has been reviewed.\nTap to see the final diagnosis.",
+              //               style: TextStyle(
+              //                 fontSize: 13,
+              //                 color: Color(0xff64748B),
+              //                 height: 1.5,
+              //               ),
+              //             ),
+              //           ],
+              //         ),
+              //       ),
+
+              //       const SizedBox(width: 12),
+
+              //       GestureDetector(
+              //         onTap: controller.goToDiagnosis, // هنا استدعاء الفانكشن
+              //         child: Container(
+              //           padding: const EdgeInsets.symmetric(
+              //             vertical: 14,
+              //             horizontal: 18,
+              //           ),
+              //           decoration: BoxDecoration(
+              //             gradient: const LinearGradient(
+              //               colors: [Color(0xff2563EB), Color(0xff60A5FA)],
+              //               begin: Alignment.centerLeft,
+              //               end: Alignment.centerRight,
+              //             ),
+              //             borderRadius: BorderRadius.circular(16),
+              //           ),
+              //           child: Row(
+              //             mainAxisSize: MainAxisSize.min,
+              //             children: const [
+              //               Text(
+              //                 "View Diagnosis",
+              //                 style: TextStyle(
+              //                   color: Colors.white,
+              //                   fontWeight: FontWeight.w600,
+              //                   fontSize: 13,
+              //                 ),
+              //               ),
+              //               SizedBox(width: 4),
+              //               Icon(
+              //                 Icons.chevron_right,
+              //                 color: Colors.white,
+              //                 size: 18,
+              //               ),
+              //             ],
+              //           ),
+              //         ),
+              //       ),
+              //     ],
+              //   ),
+              // ),
               Container(
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
@@ -1070,12 +1176,16 @@ class HomePage extends StatelessWidget {
                                 ),
                               ),
                               const SizedBox(width: 10),
-                              const Text(
-                                "Doctor Review",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xff1E293B),
+                              const Flexible(
+                                // ← غيّر Expanded لـ Flexible
+                                child: Text(
+                                  "Doctor Review",
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xff1E293B),
+                                  ),
+                                  overflow: TextOverflow.ellipsis, // ← أضيف دي
                                 ),
                               ),
                             ],
@@ -1097,12 +1207,13 @@ class HomePage extends StatelessWidget {
 
                     const SizedBox(width: 12),
 
+                    // زرار View Diagnosis
                     GestureDetector(
-                      onTap: controller.goToDiagnosis, // هنا استدعاء الفانكشن
+                      onTap: controller.goToDiagnosis,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                          vertical: 14,
-                          horizontal: 18,
+                          vertical: 12, // ← قللت شوية
+                          horizontal: 12, // ← قللت شوية
                         ),
                         decoration: BoxDecoration(
                           gradient: const LinearGradient(
@@ -1116,18 +1227,19 @@ class HomePage extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: const [
                             Text(
-                              "View Diagnosis",
+                              "View\nDiagnosis", // ← سطرين بدل سطر واحد
+                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w600,
-                                fontSize: 13,
+                                fontSize: 12, // ← قللت شوية
                               ),
                             ),
                             SizedBox(width: 4),
                             Icon(
                               Icons.chevron_right,
                               color: Colors.white,
-                              size: 18,
+                              size: 16,
                             ),
                           ],
                         ),

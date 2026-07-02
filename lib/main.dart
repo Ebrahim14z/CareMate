@@ -73,8 +73,7 @@ class MyApp extends StatelessWidget {
         primarySwatch: Colors.blue,
       ),
 
-      darkTheme: ThemeData(brightness: Brightness.dark),
-
+      // darkTheme: ThemeData(brightness: Brightness.dark),
       themeMode: ThemeMode.system,
     );
   }

@@ -2,13 +2,8 @@ import 'package:flutter/material.dart';
 
 class AiResultCard extends StatelessWidget {
   final String diagnosis;
-  final VoidCallback onFindDoctor;
 
-  const AiResultCard({
-    super.key,
-    required this.diagnosis,
-    required this.onFindDoctor,
-  });
+  const AiResultCard({super.key, required this.diagnosis});
 
   @override
   Widget build(BuildContext context) {
@@ -69,14 +64,6 @@ class AiResultCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          Container(
-            height: 50,
-            width: 440,
-            child: ElevatedButton(
-              onPressed: onFindDoctor,
-              child: const Text("Find Doctor", style: TextStyle(fontSize: 22)),
-            ),
-          ),
         ],
       ),
     );

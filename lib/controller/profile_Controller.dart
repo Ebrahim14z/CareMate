@@ -200,7 +200,6 @@ class ProfileController extends GetxController {
   RxString age = "".obs;
   RxString gender = "".obs;
   RxBool notificationsEnabled = true.obs;
-  RxBool darkMode = false.obs;
   RxBool isLoading = false.obs;
   RxString profileImage = "".obs;
   final ImagePicker _picker = ImagePicker();

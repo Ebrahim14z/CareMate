@@ -86,7 +86,6 @@ class MyAppointmentsPage extends StatelessWidget {
               final doctorName = appointment["doctor_name"] ?? "Unknown Doctor";
               final rawTime = appointment["appointment_time"]?.toString() ?? "";
 
-              // تحويل الوقت لشكل أحسن
               String formattedDate = "";
               String formattedTime = "";
               try {
@@ -154,6 +153,54 @@ class MyAppointmentsPage extends StatelessWidget {
                               const SizedBox(width: 14),
 
                               // Info
+                              // Expanded(
+                              //   child: Column(
+                              //     crossAxisAlignment: CrossAxisAlignment.start,
+                              //     children: [
+                              //       Text(
+                              //         doctorName,
+                              //         style: const TextStyle(
+                              //           fontSize: 15,
+                              //           fontWeight: FontWeight.bold,
+                              //           color: Color(0xff1E293B),
+                              //         ),
+                              //       ),
+                              //       const SizedBox(height: 6),
+                              //       Row(
+                              //         children: [
+                              //           const Icon(
+                              //             Icons.calendar_today_outlined,
+                              //             size: 13,
+                              //             color: Color(0xff94A3B8),
+                              //           ),
+                              //           const SizedBox(width: 4),
+                              //           Text(
+                              //             formattedDate,
+                              //             style: const TextStyle(
+                              //               fontSize: 12,
+                              //               color: Color(0xff64748B),
+                              //             ),
+                              //           ),
+                              //           const SizedBox(width: 12),
+                              //           const Icon(
+                              //             Icons.access_time_rounded,
+                              //             size: 13,
+                              //             color: Color(0xff94A3B8),
+                              //           ),
+                              //           const SizedBox(width: 4),
+                              //           Text(
+                              //             formattedTime,
+                              //             style: const TextStyle(
+                              //               fontSize: 12,
+                              //               color: Color(0xff64748B),
+                              //             ),
+                              //           ),
+                              //         ],
+                              //       ),
+                              //     ],
+                              //   ),
+                              // ),
+                              // Info
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -165,43 +212,56 @@ class MyAppointmentsPage extends StatelessWidget {
                                         fontWeight: FontWeight.bold,
                                         color: Color(0xff1E293B),
                                       ),
+                                      overflow:
+                                          TextOverflow.ellipsis, // ← أضيف دي
+                                      maxLines: 1,
                                     ),
                                     const SizedBox(height: 6),
-                                    Row(
+                                    // ← غيّر الـ Row دي لـ Column
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        const Icon(
-                                          Icons.calendar_today_outlined,
-                                          size: 13,
-                                          color: Color(0xff94A3B8),
+                                        Row(
+                                          children: [
+                                            const Icon(
+                                              Icons.calendar_today_outlined,
+                                              size: 13,
+                                              color: Color(0xff94A3B8),
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              formattedDate,
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                                color: Color(0xff64748B),
+                                              ),
+                                            ),
+                                          ],
                                         ),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          formattedDate,
-                                          style: const TextStyle(
-                                            fontSize: 12,
-                                            color: Color(0xff64748B),
-                                          ),
-                                        ),
-                                        const SizedBox(width: 12),
-                                        const Icon(
-                                          Icons.access_time_rounded,
-                                          size: 13,
-                                          color: Color(0xff94A3B8),
-                                        ),
-                                        const SizedBox(width: 4),
-                                        Text(
-                                          formattedTime,
-                                          style: const TextStyle(
-                                            fontSize: 12,
-                                            color: Color(0xff64748B),
-                                          ),
+                                        const SizedBox(height: 4),
+                                        Row(
+                                          children: [
+                                            const Icon(
+                                              Icons.access_time_rounded,
+                                              size: 13,
+                                              color: Color(0xff94A3B8),
+                                            ),
+                                            const SizedBox(width: 4),
+                                            Text(
+                                              formattedTime,
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                                color: Color(0xff64748B),
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ],
                                     ),
                                   ],
                                 ),
                               ),
-
                               // Status badge
                               Container(
                                 padding: const EdgeInsets.symmetric(

@@ -361,60 +361,618 @@ class LabTest extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      // endDrawer: Drawer(
+      //   child: SafeArea(
+      //     child: Obx(() {
+      //       if (controller.historyList.isEmpty) {
+      //         return const Center(child: Text("No history yet"));
+      //       }
+
+      //       return ListView.builder(
+      //         itemCount: controller.historyList.length,
+      //         itemBuilder: (context, index) {
+      //           final item = controller.historyList[index];
+
+      //           return ListTile(
+      //             title: Text(
+      //               item['diagnosis'],
+      //               maxLines: 1,
+      //               overflow: TextOverflow.ellipsis,
+      //             ),
+      //             subtitle: Text(item['created_at'].toString()),
+      //             onTap: () {
+      //               Get.back();
+
+      //               Get.dialog(
+      //                 AlertDialog(
+      //                   title: const Text("Diagnosis"),
+      //                   content: SingleChildScrollView(
+      //                     child: Text(item['diagnosis']),
+      //                   ),
+      //                   actions: [
+      //                     TextButton(
+      //                       onPressed: () => Get.back(),
+      //                       child: const Text("Close"),
+      //                     ),
+      //                     TextButton(
+      //                       onPressed: () {
+      //                         controller.deleteHistory(item['id']);
+      //                         Get.back();
+      //                       },
+      //                       child: const Text(
+      //                         "Delete",
+      //                         style: TextStyle(color: Colors.red),
+      //                       ),
+      //                     ),
+      //                   ],
+      //                 ),
+      //               );
+      //             },
+      //           );
+      //         },
+      //       );
+      //     }),
+      //   ),
+      // ),
+      // endDrawer: Drawer(
+      //   child: SafeArea(
+      //     child: Column(
+      //       children: [
+      //         // Header
+      //         Container(
+      //           width: double.infinity,
+      //           padding: const EdgeInsets.all(20),
+      //           decoration: const BoxDecoration(
+      //             gradient: LinearGradient(
+      //               colors: [Color(0xff2563EB), Color(0xff60A5FA)],
+      //             ),
+      //           ),
+      //           child: const Text(
+      //             "Analysis History",
+      //             style: TextStyle(
+      //               color: Colors.white,
+      //               fontSize: 18,
+      //               fontWeight: FontWeight.bold,
+      //             ),
+      //           ),
+      //         ),
+
+      //         // List
+      //         Expanded(
+      //           child: Obx(() {
+      //             if (controller.historyList.isEmpty) {
+      //               return const Center(
+      //                 child: Column(
+      //                   mainAxisAlignment: MainAxisAlignment.center,
+      //                   children: [
+      //                     Icon(
+      //                       Icons.history,
+      //                       size: 48,
+      //                       color: Color(0xff94A3B8),
+      //                     ),
+      //                     SizedBox(height: 12),
+      //                     Text(
+      //                       "No history yet",
+      //                       style: TextStyle(color: Color(0xff94A3B8)),
+      //                     ),
+      //                   ],
+      //                 ),
+      //               );
+      //             }
+
+      //             return ListView.separated(
+      //               padding: const EdgeInsets.all(16),
+      //               itemCount: controller.historyList.length,
+      //               separatorBuilder: (_, __) => const SizedBox(height: 12),
+      //               itemBuilder: (context, index) {
+      //                 final item = controller.historyList[index];
+      //                 final imageUrl = item['image_url'] ?? "";
+      //                 final diagnosis = item['diagnosis'] ?? "";
+      //                 final createdAt = item['created_at']?.toString() ?? "";
+
+      //                 String formattedDate = "";
+      //                 try {
+      //                   final dt = DateTime.parse(createdAt);
+      //                   formattedDate =
+      //                       "${dt.day.toString().padLeft(2, '0')}/${dt.month.toString().padLeft(2, '0')}/${dt.year}";
+      //                 } catch (_) {
+      //                   formattedDate = createdAt;
+      //                 }
+
+      //                 return GestureDetector(
+      //                   onTap: () {
+      //                     Get.back();
+      //                     Get.dialog(
+      //                       AlertDialog(
+      //                         shape: RoundedRectangleBorder(
+      //                           borderRadius: BorderRadius.circular(20),
+      //                         ),
+      //                         contentPadding: const EdgeInsets.all(16),
+      //                         content: SingleChildScrollView(
+      //                           child: Column(
+      //                             crossAxisAlignment: CrossAxisAlignment.start,
+      //                             mainAxisSize: MainAxisSize.min,
+      //                             children: [
+      //                               if (imageUrl.isNotEmpty)
+      //                                 ClipRRect(
+      //                                   borderRadius: BorderRadius.circular(14),
+      //                                   child: Image.network(
+      //                                     imageUrl,
+      //                                     width: double.infinity,
+      //                                     height: 200,
+      //                                     fit: BoxFit.cover,
+      //                                     errorBuilder: (_, __, ___) =>
+      //                                         Container(
+      //                                           height: 200,
+      //                                           color: const Color(0xffEEF4FF),
+      //                                           child: const Icon(
+      //                                             Icons.image_not_supported,
+      //                                             color: Color(0xff94A3B8),
+      //                                             size: 40,
+      //                                           ),
+      //                                         ),
+      //                                   ),
+      //                                 ),
+
+      //                               const SizedBox(height: 14),
+
+      //                               const Text(
+      //                                 "AI Diagnosis",
+      //                                 style: TextStyle(
+      //                                   fontSize: 16,
+      //                                   fontWeight: FontWeight.bold,
+      //                                   color: Color(0xff1E293B),
+      //                                 ),
+      //                               ),
+
+      //                               const SizedBox(height: 8),
+
+      //                               Text(
+      //                                 diagnosis,
+      //                                 style: const TextStyle(
+      //                                   fontSize: 14,
+      //                                   color: Color(0xff475569),
+      //                                   height: 1.6,
+      //                                 ),
+      //                               ),
+
+      //                               const SizedBox(height: 8),
+
+      //                               Text(
+      //                                 formattedDate,
+      //                                 style: const TextStyle(
+      //                                   fontSize: 12,
+      //                                   color: Color(0xff94A3B8),
+      //                                 ),
+      //                               ),
+      //                             ],
+      //                           ),
+      //                         ),
+      //                         actions: [
+      //                           TextButton(
+      //                             onPressed: () => Get.back(),
+      //                             child: const Text("Close"),
+      //                           ),
+      //                           TextButton(
+      //                             onPressed: () {
+      //                               controller.deleteHistory(item['id']);
+      //                               Get.back();
+      //                             },
+      //                             child: const Text(
+      //                               "Delete",
+      //                               style: TextStyle(color: Colors.red),
+      //                             ),
+      //                           ),
+      //                         ],
+      //                       ),
+      //                     );
+      //                   },
+      //                   child: Container(
+      //                     decoration: BoxDecoration(
+      //                       color: Colors.white,
+      //                       borderRadius: BorderRadius.circular(16),
+      //                       boxShadow: [
+      //                         BoxShadow(
+      //                           color: Colors.blue.withOpacity(0.06),
+      //                           blurRadius: 10,
+      //                           offset: const Offset(0, 3),
+      //                         ),
+      //                       ],
+      //                     ),
+      //                     child: Row(
+      //                       children: [
+      //                         ClipRRect(
+      //                           borderRadius: const BorderRadius.only(
+      //                             topLeft: Radius.circular(16),
+      //                             bottomLeft: Radius.circular(16),
+      //                           ),
+      //                           child: imageUrl.isNotEmpty
+      //                               ? Image.network(
+      //                                   imageUrl,
+      //                                   width: 80,
+      //                                   height: 80,
+      //                                   fit: BoxFit.cover,
+      //                                   errorBuilder: (_, __, ___) => Container(
+      //                                     width: 80,
+      //                                     height: 80,
+      //                                     color: const Color(0xffEEF4FF),
+      //                                     child: const Icon(
+      //                                       Icons.image_not_supported,
+      //                                       color: Color(0xff94A3B8),
+      //                                     ),
+      //                                   ),
+      //                                 )
+      //                               : Container(
+      //                                   width: 80,
+      //                                   height: 80,
+      //                                   color: const Color(0xffEEF4FF),
+      //                                   child: const Icon(
+      //                                     Icons.image,
+      //                                     color: Color(0xff94A3B8),
+      //                                   ),
+      //                                 ),
+      //                         ),
+
+      //                         const SizedBox(width: 12),
+
+      //                         // التشخيص والتاريخ
+      //                         Expanded(
+      //                           child: Padding(
+      //                             padding: const EdgeInsets.symmetric(
+      //                               vertical: 12,
+      //                             ),
+      //                             child: Column(
+      //                               crossAxisAlignment:
+      //                                   CrossAxisAlignment.start,
+      //                               children: [
+      //                                 Text(
+      //                                   diagnosis,
+      //                                   maxLines: 2,
+      //                                   overflow: TextOverflow.ellipsis,
+      //                                   style: const TextStyle(
+      //                                     fontSize: 13,
+      //                                     fontWeight: FontWeight.w600,
+      //                                     color: Color(0xff1E293B),
+      //                                   ),
+      //                                 ),
+      //                                 const SizedBox(height: 6),
+      //                                 Row(
+      //                                   children: [
+      //                                     const Icon(
+      //                                       Icons.calendar_today_outlined,
+      //                                       size: 12,
+      //                                       color: Color(0xff94A3B8),
+      //                                     ),
+      //                                     const SizedBox(width: 4),
+      //                                     Text(
+      //                                       formattedDate,
+      //                                       style: const TextStyle(
+      //                                         fontSize: 11,
+      //                                         color: Color(0xff94A3B8),
+      //                                       ),
+      //                                     ),
+      //                                   ],
+      //                                 ),
+      //                               ],
+      //                             ),
+      //                           ),
+      //                         ),
+
+      //                         const Padding(
+      //                           padding: EdgeInsets.only(right: 12),
+      //                           child: Icon(
+      //                             Icons.chevron_right,
+      //                             color: Color(0xff94A3B8),
+      //                             size: 18,
+      //                           ),
+      //                         ),
+      //                       ],
+      //                     ),
+      //                   ),
+      //                 );
+      //               },
+      //             );
+      //           }),
+      //         ),
+      //       ],
+      //     ),
+      //   ),
+      // ),
       endDrawer: Drawer(
         child: SafeArea(
-          child: Obx(() {
-            if (controller.historyList.isEmpty) {
-              return const Center(child: Text("No history yet"));
-            }
-
-            return ListView.builder(
-              itemCount: controller.historyList.length,
-              itemBuilder: (context, index) {
-                final item = controller.historyList[index];
-
-                return ListTile(
-                  title: Text(
-                    item['diagnosis'],
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+          child: Column(
+            children: [
+              // Header
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(20),
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [Color(0xff2563EB), Color(0xff60A5FA)],
                   ),
-                  subtitle: Text(item['created_at'].toString()),
-                  onTap: () {
-                    Get.back();
+                ),
+                child: const Text(
+                  "Analysis History",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
 
-                    Get.dialog(
-                      AlertDialog(
-                        title: const Text("Diagnosis"),
-                        content: SingleChildScrollView(
-                          child: Text(item['diagnosis']),
-                        ),
-                        actions: [
-                          TextButton(
-                            onPressed: () => Get.back(),
-                            child: const Text("Close"),
+              // List
+              Expanded(
+                child: Obx(() {
+                  if (controller.historyList.isEmpty) {
+                    return const Center(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            Icons.history,
+                            size: 48,
+                            color: Color(0xff94A3B8),
                           ),
-                          TextButton(
-                            onPressed: () {
-                              controller.deleteHistory(item['id']);
-                              Get.back();
-                            },
-                            child: const Text(
-                              "Delete",
-                              style: TextStyle(color: Colors.red),
-                            ),
+                          SizedBox(height: 12),
+                          Text(
+                            "No history yet",
+                            style: TextStyle(color: Color(0xff94A3B8)),
                           ),
                         ],
                       ),
                     );
-                  },
-                );
-              },
-            );
-          }),
+                  }
+
+                  return ListView.separated(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: controller.historyList.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final item = controller.historyList[index];
+                      final imageUrl = item['image_url'] ?? "";
+                      final diagnosis = item['diagnosis'] ?? "";
+                      final createdAt = item['created_at']?.toString() ?? "";
+
+                      String formattedDate = "";
+                      try {
+                        final dt = DateTime.parse(createdAt);
+                        formattedDate =
+                            "${dt.day.toString().padLeft(2, '0')}/${dt.month.toString().padLeft(2, '0')}/${dt.year}";
+                      } catch (_) {
+                        formattedDate = createdAt;
+                      }
+
+                      return GestureDetector(
+                        onTap: () async {
+                          // يقفل الـ drawer
+                          Get.back();
+
+                          // انتظار بسيط لتجنب التهنيج
+                          await Future.delayed(
+                            const Duration(milliseconds: 300),
+                          );
+
+                          Get.dialog(
+                            AlertDialog(
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              contentPadding: const EdgeInsets.all(16),
+                              content: SizedBox(
+                                width: double.maxFinite,
+                                height: 400,
+                                child: SingleChildScrollView(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      if (imageUrl.isNotEmpty)
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            14,
+                                          ),
+                                          child: Image.network(
+                                            imageUrl,
+                                            width: double.infinity,
+                                            height: 200,
+                                            fit: BoxFit.cover,
+
+                                            loadingBuilder:
+                                                (context, child, progress) {
+                                                  if (progress == null) {
+                                                    return child;
+                                                  }
+                                                  return const SizedBox(
+                                                    height: 200,
+                                                    child: Center(
+                                                      child:
+                                                          CircularProgressIndicator(),
+                                                    ),
+                                                  );
+                                                },
+
+                                            errorBuilder: (_, __, ___) =>
+                                                Container(
+                                                  height: 200,
+                                                  color: const Color(
+                                                    0xffEEF4FF,
+                                                  ),
+                                                  child: const Icon(
+                                                    Icons.image_not_supported,
+                                                    color: Color(0xff94A3B8),
+                                                    size: 40,
+                                                  ),
+                                                ),
+                                          ),
+                                        ),
+
+                                      const SizedBox(height: 14),
+
+                                      const Text(
+                                        "AI Diagnosis",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: Color(0xff1E293B),
+                                        ),
+                                      ),
+
+                                      const SizedBox(height: 8),
+
+                                      Text(
+                                        diagnosis,
+                                        style: const TextStyle(
+                                          fontSize: 14,
+                                          color: Color(0xff475569),
+                                          height: 1.6,
+                                        ),
+                                      ),
+
+                                      const SizedBox(height: 8),
+
+                                      Text(
+                                        formattedDate,
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          color: Color(0xff94A3B8),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              actions: [
+                                TextButton(
+                                  onPressed: () => Get.back(),
+                                  child: const Text("Close"),
+                                ),
+                                TextButton(
+                                  onPressed: () {
+                                    controller.deleteHistory(item['id']);
+                                    Get.back();
+                                  },
+                                  child: const Text(
+                                    "Delete",
+                                    style: TextStyle(color: Colors.red),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          );
+                        },
+
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.blue.withOpacity(0.06),
+                                blurRadius: 10,
+                                offset: const Offset(0, 3),
+                              ),
+                            ],
+                          ),
+                          child: Row(
+                            children: [
+                              ClipRRect(
+                                borderRadius: const BorderRadius.only(
+                                  topLeft: Radius.circular(16),
+                                  bottomLeft: Radius.circular(16),
+                                ),
+                                child: imageUrl.isNotEmpty
+                                    ? Image.network(
+                                        imageUrl,
+                                        width: 80,
+                                        height: 80,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (_, __, ___) => Container(
+                                          width: 80,
+                                          height: 80,
+                                          color: const Color(0xffEEF4FF),
+                                          child: const Icon(
+                                            Icons.image_not_supported,
+                                            color: Color(0xff94A3B8),
+                                          ),
+                                        ),
+                                      )
+                                    : Container(
+                                        width: 80,
+                                        height: 80,
+                                        color: const Color(0xffEEF4FF),
+                                        child: const Icon(
+                                          Icons.image,
+                                          color: Color(0xff94A3B8),
+                                        ),
+                                      ),
+                              ),
+
+                              const SizedBox(width: 12),
+
+                              Expanded(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 12,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        diagnosis,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: const TextStyle(
+                                          fontSize: 13,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff1E293B),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Row(
+                                        children: [
+                                          const Icon(
+                                            Icons.calendar_today_outlined,
+                                            size: 12,
+                                            color: Color(0xff94A3B8),
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            formattedDate,
+                                            style: const TextStyle(
+                                              fontSize: 11,
+                                              color: Color(0xff94A3B8),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+
+                              const Padding(
+                                padding: EdgeInsets.only(right: 12),
+                                child: Icon(
+                                  Icons.chevron_right,
+                                  color: Color(0xff94A3B8),
+                                  size: 18,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                }),
+              ),
+            ],
+          ),
         ),
       ),
-
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),

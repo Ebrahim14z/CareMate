@@ -73,30 +73,29 @@ class Profile extends StatelessWidget {
               },
             ),
 
-            Obx(
-              () => ProfileSettingsTile(
-                title: "Dark Mode",
-                icon: Icons.dark_mode,
-                isSwitch: true,
-                value: controller.darkMode.value,
-                onChanged: (value) {
-                  controller.darkMode.value = value;
+            // Obx(
+            //   () => ProfileSettingsTile(
+            //     title: "Dark Mode",
+            //     icon: Icons.dark_mode,
+            //     isSwitch: true,
+            //     value: controller.darkMode.value,
+            //     onChanged: (value) {
+            //       controller.darkMode.value = value;
 
-                  if (value) {
-                    Get.changeThemeMode(ThemeMode.dark);
-                  } else {
-                    Get.changeThemeMode(ThemeMode.light);
-                  }
-                },
-              ),
-            ),
+            //       if (value) {
+            //         Get.changeThemeMode(ThemeMode.dark);
+            //       } else {
+            //         Get.changeThemeMode(ThemeMode.light);
+            //       }
+            //     },
+            //   ),
+            // ),
 
-            ProfileSettingsTile(
-              title: "Language",
-              icon: Icons.language,
-              onTap: () {},
-            ),
-
+            // ProfileSettingsTile(
+            //   title: "Language",
+            //   icon: Icons.language,
+            //   onTap: () {},
+            // ),
             const SizedBox(height: 10),
 
             /// SECURITY
