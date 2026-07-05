@@ -44,6 +44,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:caremate/core/services/services.dart';
 
 class splash extends StatefulWidget {
   const splash({super.key});
@@ -53,29 +54,32 @@ class splash extends StatefulWidget {
 }
 
 class _splashState extends State<splash> {
+  MyServices myServices = Get.find();
+
   @override
   void initState() {
     super.initState();
-    checkAppState();
+    checkUser();
   }
 
-  Future<void> checkAppState() async {
+  Future<void> checkUser() async {
     await Future.delayed(const Duration(seconds: 3));
 
-    SharedPreferences prefs = await SharedPreferences.getInstance();
+    // هل شاف onboarding قبل كده؟
+    String? onboarding = myServices.sharedpreferance.getString("onboarding");
 
-    bool isFirstTime = prefs.getBool("first_time") ?? true;
+    print("ONBOARDING = $onboarding");
 
     // أول مرة
-    if (isFirstTime) {
-      await prefs.setBool("first_time", false);
-
-      Get.offNamed("onboarding");
+    if (onboarding == null) {
+      Get.offNamed("/onboarding");
       return;
     }
 
-    // نشوف هل user مسجل دخول
+    // نشوف هل مسجل دخول
     final session = Supabase.instance.client.auth.currentSession;
+
+    print("SESSION = $session");
 
     if (session != null) {
       Get.offNamed("/homepage");

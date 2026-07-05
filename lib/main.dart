@@ -54,6 +54,7 @@ Future<void> main() async {
   await NotificationService.requestPermission();
   await Alarm.init();
   Get.put(PillController());
+  Get.put(NotificationController(), permanent: true);
   await intialservices();
   runApp(const MyApp());
 }
